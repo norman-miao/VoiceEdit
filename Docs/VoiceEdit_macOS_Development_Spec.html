@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="声修 VoiceEdit macOS 桌面版 - 可交给大模型开发的功能拆分与工程规格" />
+  <title>声修 VoiceEdit｜macOS 开发规格 v1.0</title>
+  <style>
+    :root{--bg:#f4f7fb;--panel:#fff;--ink:#10233c;--muted:#66778d;--line:#dce5ef;--blue:#1677e8;--blue2:#0c4f95;--soft:#eaf4ff;--green:#16815d;--amber:#a66408;--red:#b23a4a;--code:#0d1b2a;--shadow:0 18px 50px rgba(24,68,112,.09);--side:292px;--max:1120px}
+    [data-theme=dark]{--bg:#08111f;--panel:#101d2f;--ink:#edf5ff;--muted:#9eb1c7;--line:#293b50;--blue:#6bb5ff;--blue2:#add5ff;--soft:#152f49;--green:#6bd2ad;--amber:#f3bc62;--red:#ff8b9a;--code:#07101a;--shadow:0 18px 50px rgba(0,0,0,.3)}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);background:radial-gradient(circle at 95% 0,rgba(22,119,232,.10),transparent 28rem),var(--bg);font:14px/1.68 -apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}button,input{font:inherit}a{color:var(--blue2)}
+    .sidebar{position:fixed;inset:0 auto 0 0;width:var(--side);padding:22px 18px;background:color-mix(in srgb,var(--panel) 94%,transparent);backdrop-filter:blur(18px);border-right:1px solid var(--line);overflow:auto;z-index:20}.brand{display:flex;gap:11px;align-items:center;padding:4px 7px 18px;border-bottom:1px solid var(--line)}.mark{display:grid;place-items:center;width:40px;height:40px;border-radius:13px;color:#fff;background:linear-gradient(145deg,var(--blue),var(--blue2));font-weight:800;box-shadow:0 8px 22px rgba(22,119,232,.28)}.brand b{display:block;font-size:15px}.brand small{color:var(--muted)}
+    .search{margin:16px 4px}.search input{width:100%;padding:10px 12px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:11px;outline:none}.search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(22,119,232,.12)}.nav-label{padding:8px 9px 5px;color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.14em}.nav a{display:flex;gap:9px;padding:8px 10px;margin:2px 0;border-radius:9px;color:var(--muted);text-decoration:none}.nav a:hover,.nav a.active{color:var(--blue2);background:var(--soft)}.nav .n{width:26px;color:var(--blue);font-variant-numeric:tabular-nums}.side-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:17px;padding:17px 4px 4px;border-top:1px solid var(--line)}
+    .btn{padding:8px 11px;border:1px solid var(--line);border-radius:10px;color:var(--ink);background:var(--panel);cursor:pointer}.btn:hover{border-color:var(--blue);transform:translateY(-1px)}.btn.primary{color:#fff;background:var(--blue);border-color:var(--blue)}
+    .main{margin-left:var(--side)}.hero{padding:68px max(28px,calc((100vw - var(--side) - var(--max))/2)) 40px}.eyebrow{color:var(--blue);font-weight:800;font-size:11px;letter-spacing:.14em}.hero h1{max-width:900px;margin:9px 0 14px;font-size:clamp(36px,5vw,66px);line-height:1.06;letter-spacing:-.04em}.hero>p{max-width:870px;margin:0;color:var(--muted);font-size:18px}.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.chip{padding:6px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);background:var(--panel);font-size:12px}.status-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;max-width:var(--max);margin-top:28px}.status{padding:16px;border:1px solid var(--line);border-radius:15px;background:var(--panel);box-shadow:var(--shadow)}.status b{display:block;color:var(--blue2);font-size:16px}.status span{color:var(--muted);font-size:12px}
+    .content{max-width:var(--max);margin:auto;padding:0 28px 80px}.section{scroll-margin-top:22px;margin:18px 0;padding:32px;border:1px solid var(--line);border-radius:19px;background:var(--panel);box-shadow:var(--shadow)}.section[hidden]{display:none}.section-head{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;margin-bottom:18px}.index{color:var(--blue);font-weight:800;font-size:11px;letter-spacing:.13em}.section h2{margin:4px 0 0;font-size:29px;line-height:1.2;letter-spacing:-.02em}.section h3{margin:26px 0 10px;color:var(--blue2);font-size:19px}.section h4{margin:14px 0 6px}.lead{margin-top:0;color:var(--muted);font-size:16px}.collapse{border:0;border-radius:10px;padding:7px 10px;color:var(--blue2);background:var(--soft);cursor:pointer}
+    .callout{margin:15px 0;padding:16px 18px;border-left:4px solid var(--blue);border-radius:0 12px 12px 0;background:var(--soft)}.callout.warn{border-color:var(--amber);background:color-mix(in srgb,var(--amber) 10%,var(--panel))}.callout strong{color:var(--blue2)}.grid2,.grid3,.grid4{display:grid;gap:12px}.grid2{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:repeat(3,1fr)}.grid4{grid-template-columns:repeat(4,1fr)}.card{padding:17px;border:1px solid var(--line);border-radius:14px;background:color-mix(in srgb,var(--panel) 94%,var(--soft))}.card .k{color:var(--blue);font-size:10px;font-weight:800;letter-spacing:.1em}.card h4{font-size:16px}.card p{margin:0;color:var(--muted);font-size:13px}.card.p0{border-top:3px solid var(--green)}.card.p1{border-top:3px solid var(--blue)}.card.p2{border-top:3px solid var(--amber)}
+    .table-wrap{margin:12px 0 18px;overflow:auto;border:1px solid var(--line);border-radius:14px}table{width:100%;min-width:760px;border-collapse:collapse;font-size:13px}th,td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}th{position:sticky;top:0;color:var(--blue2);background:var(--soft)}tr:last-child td{border-bottom:0}.tag{display:inline-block;padding:2px 7px;border-radius:999px;background:var(--soft);color:var(--blue2);font-size:10px;white-space:nowrap}.tag.p0{color:var(--green)}.tag.risk{color:var(--red)}
+    .flow{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:16px 0}.step{position:relative;min-height:105px;padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}.step:not(:last-child):after{content:"›";position:absolute;right:-8px;top:34px;color:var(--blue);font-size:22px;z-index:2}.step .num{color:var(--blue);font-size:10px;font-weight:800}.step b{display:block;margin:3px 0}.step small{color:var(--muted);line-height:1.45}
+    .arch{display:grid;gap:9px}.layer{display:grid;grid-template-columns:180px 1fr 280px;gap:15px;align-items:center;padding:13px 15px;border:1px solid var(--line);border-radius:13px;background:var(--panel)}.layer b{color:var(--blue2)}.layer span,.layer small{color:var(--muted)}
+    pre{position:relative;margin:12px 0;padding:18px;overflow:auto;color:#d9e8f7;background:var(--code);border-radius:14px;font:12px/1.6 "SFMono-Regular",Consolas,monospace}code{font-family:"SFMono-Regular",Consolas,monospace}.copy{position:absolute;right:9px;top:9px;padding:5px 8px;border:1px solid #36506c;border-radius:7px;color:#c9dbec;background:#13263a;cursor:pointer}.tree{white-space:pre-wrap}.state{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}.state span{padding:7px 10px;border:1px solid var(--line);border-radius:999px;background:var(--soft)}.state i{align-self:center;color:var(--blue);font-style:normal}
+    .ticket{margin:10px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden}.ticket summary{padding:14px 16px;cursor:pointer;background:var(--soft);font-weight:700;color:var(--blue2)}.ticket>div{padding:15px 17px}.ticket ul{margin:6px 0}.checks{padding-left:20px}.checks li{margin:5px 0}.checks li::marker{color:var(--green)}.done{padding:16px;border:1px solid color-mix(in srgb,var(--green) 45%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--green) 8%,var(--panel))}
+    mark{color:inherit;background:#ffe483;border-radius:3px}.mobile{display:none;position:fixed;left:13px;top:13px;z-index:50;box-shadow:var(--shadow)}footer{padding:20px 28px 48px;text-align:center;color:var(--muted);font-size:12px}
+    @media(max-width:1000px){.sidebar{transform:translateX(-100%);transition:.2s;width:292px}.sidebar.open{transform:none}.main{margin:0}.mobile{display:block}.hero{padding:64px 22px 34px}.content{padding:0 17px 70px}.status-grid,.grid4{grid-template-columns:repeat(2,1fr)}.grid3{grid-template-columns:1fr}.flow{grid-template-columns:repeat(3,1fr)}.step:after{display:none}.layer{grid-template-columns:1fr;gap:3px}}
+    @media(max-width:620px){.section{padding:23px 17px}.grid2,.status-grid,.grid4,.flow{grid-template-columns:1fr}.hero h1{font-size:40px}}
+    @media print{body{background:#fff}.sidebar,.mobile,.collapse,.copy{display:none!important}.main{margin:0}.hero{padding:28px 0}.content{max-width:none;padding:0}.section{box-shadow:none;break-inside:auto}.ticket{break-inside:avoid}}
+  </style>
+</head>
+<body>
+  <button class="btn mobile" id="menuBtn">目录</button>
+  <aside class="sidebar" id="sidebar">
+    <div class="brand"><div class="mark">声</div><div><b>VoiceEdit macOS</b><small>开发规格 · v1.0</small></div></div>
+    <div class="search"><input id="search" type="search" placeholder="搜索模块、接口、验收…" aria-label="搜索文档"></div>
+    <div class="nav-label">IMPLEMENTATION SPEC</div>
+    <nav class="nav" id="nav">
+      <a href="#scope"><span class="n">01</span>范围与原则</a>
+      <a href="#features"><span class="n">02</span>功能拆分</a>
+      <a href="#flow"><span class="n">03</span>核心流程</a>
+      <a href="#architecture"><span class="n">04</span>技术架构</a>
+      <a href="#models"><span class="n">05</span>数据与状态</a>
+      <a href="#interfaces"><span class="n">06</span>协议与接口</a>
+      <a href="#structure"><span class="n">07</span>工程目录</a>
+      <a href="#tickets"><span class="n">08</span>开发批次</a>
+      <a href="#tests"><span class="n">09</span>测试验收</a>
+      <a href="#agent"><span class="n">10</span>大模型执行说明</a>
+      <a href="#sources"><span class="n">A</span>官方依据</a>
+    </nav>
+    <div class="side-actions"><button class="btn" id="themeBtn">深色</button><button class="btn" onclick="window.print()">打印</button><button class="btn primary" id="downloadBtn">下载</button><button class="btn" id="expandBtn">全部展开</button></div>
+  </aside>
+
+  <main class="main">
+    <header class="hero">
+      <div class="eyebrow">AGENT-READY IMPLEMENTATION BLUEPRINT</div>
+      <h1>声修 VoiceEdit<br>macOS 桌面版开发规格</h1>
+      <p>基于已确认的产品原型，把 MVP 拆成可独立编码、可测试、可替换的模块。目标是让编码大模型按批次直接创建 Xcode 工程，并在没有真实 AI 服务时也能用 Mock 完成整条产品链路。</p>
+      <div class="chips"><span class="chip">原生 SwiftUI + AppKit</span><span class="chip">macOS 14+（可下调至 13）</span><span class="chip">DocumentGroup 项目模型</span><span class="chip">本地优先 + 云端生成式能力</span><span class="chip">Apple Silicon / Intel Universal</span></div>
+      <div class="status-grid">
+        <div class="status"><b>P0 功能 10 组</b><span>首个可用版本</span></div>
+        <div class="status"><b>4 个开发批次</b><span>每批可独立验收</span></div>
+        <div class="status"><b>6 个核心协议</b><span>AI 服务可替换</span></div>
+        <div class="status"><b>0 个硬编码密钥</b><span>服务端代理 + Keychain</span></div>
+      </div>
+    </header>
+
+    <div class="content" id="content">
+      <section class="section" id="scope" data-section>
+        <div class="section-head"><div><div class="index">SECTION 01</div><h2>产品范围与工程原则</h2></div><button class="collapse">收起</button></div>
+        <div class="body">
+          <div class="callout"><strong>第一版目标：</strong>用户在 Mac 上导入一张照片，按住说话表达修改需求，确认结构化编辑计划，生成前后对比预览，继续语音微调，最后导出图片。全过程不覆盖原图。</div>
+          <h3>明确范围</h3>
+          <div class="grid3">
+            <article class="card p0"><div class="k">P0 · 必做</div><h4>单图闭环</h4><p>导入、语音、计划、预览、版本、撤销、导出。</p></article>
+            <article class="card p1"><div class="k">P1 · 后续</div><h4>轻量批量</h4><p>同一计划应用到最多 20 张图片，并逐张复核。</p></article>
+            <article class="card p2"><div class="k">OUT · 暂不做</div><h4>专业工作站</h4><p>RAW 管理、复杂图层、插件生态、视频和印前。</p></article>
+          </div>
+          <h3>工程原则</h3>
+          <ul class="checks">
+            <li>原图只读；所有编辑生成派生版本，任何时刻都能回退。</li>
+            <li>UI 不直接依赖某家模型 SDK，只依赖 Swift Protocol。</li>
+            <li>确定性调整优先在本地用 Core Image / Metal 完成。</li>
+            <li>生成式任务异步执行，可取消、可重试、可恢复。</li>
+            <li>第一批先使用 Mock Provider，保证没有密钥也能演示。</li>
+            <li>API Key 不放在客户端；正式环境通过自有服务端代理。</li>
+          </ul>
+          <div class="callout warn"><strong>实现假设：</strong>第一版部署目标建议 macOS 14+。如必须支持 macOS 13，保留同一架构，但避免仅在更新系统存在的 API，并通过 availability check 降级。</div>
+        </div>
+      </section>
+
+      <section class="section" id="features" data-section>
+        <div class="section-head"><div><div class="index">SECTION 02</div><h2>MVP 功能拆分</h2></div><button class="collapse">收起</button></div>
+        <div class="body">
+          <div class="table-wrap"><table><thead><tr><th>ID</th><th>功能模块</th><th>用户能力</th><th>核心组件</th><th>完成条件</th></tr></thead><tbody>
+            <tr><td>F01</td><td><span class="tag p0">P0</span> 项目与文件</td><td>新建、打开、保存 VoiceEdit 项目；导入 JPG/PNG/HEIC</td><td>ProjectDocument、ImportService</td><td>重启后项目、历史和原图均可恢复</td></tr>
+            <tr><td>F02</td><td><span class="tag p0">P0</span> 三栏工作台</td><td>左侧版本、中间画布、右侧编辑计划、底部语音栏</td><td>WorkspaceView、NavigationSplitView</td><td>窗口 1100×700 以上布局稳定</td></tr>
+            <tr><td>F03</td><td><span class="tag p0">P0</span> 画布与对比</td><td>缩放、平移、适配、100%、前后滑块对比</td><td>CanvasView、ZoomState</td><td>大图交互 60fps 目标，缩放不闪烁</td></tr>
+            <tr><td>F04</td><td><span class="tag p0">P0</span> 语音采集</td><td>按住说话、波形、停止、转写、改字、重说</td><td>VoiceRecorder、TranscriptionService</td><td>权限、录音、取消、异常提示完整</td></tr>
+            <tr><td>F05</td><td><span class="tag p0">P0</span> 意图与计划</td><td>把自然语言拆成对象、动作、强度、限制和风险</td><td>IntentPlanner、EditPlanView</td><td>严格 JSON 解码；无效结果可重试</td></tr>
+            <tr><td>F06</td><td><span class="tag p0">P0</span> 本地编辑</td><td>曝光、对比度、饱和度、色温、锐化、裁切</td><td>LocalImageEngine、Core Image</td><td>预览与导出使用同一参数链</td></tr>
+            <tr><td>F07</td><td><span class="tag p0">P0</span> 区域与蒙版</td><td>人物、前景、背景自动分区；显示蒙版覆盖层</td><td>VisionSegmentationService</td><td>人物锁定时局部编辑不影响主体</td></tr>
+            <tr><td>F08</td><td><span class="tag p0">P0</span> 生成式编辑</td><td>去物体、背景补全、天空增强；查看进度并取消</td><td>GenerativeEditProvider、JobClient</td><td>Mock 与真实 Provider 可互换</td></tr>
+            <tr><td>F09</td><td><span class="tag p0">P0</span> 版本历史</td><td>每次执行创建节点；撤销、重做、选择旧版本</td><td>VersionGraph、UndoManager</td><td>至少 30 个节点；不重复保存原图</td></tr>
+            <tr><td>F10</td><td><span class="tag p0">P0</span> 导出与设置</td><td>JPG/PNG、尺寸、质量、元数据；选择 AI 服务环境</td><td>ExportService、SettingsView</td><td>导出结果可重新打开且方向正确</td></tr>
+          </tbody></table></div>
+          <h3>原型界面映射</h3>
+          <div class="grid4">
+            <div class="card"><div class="k">LEFT</div><h4>项目 / 版本栏</h4><p>缩略图、当前节点、版本名称、打开文件夹。</p></div>
+            <div class="card"><div class="k">CENTER</div><h4>图片画布</h4><p>处理前后对比、缩放、平移、蒙版与选区。</p></div>
+            <div class="card"><div class="k">RIGHT</div><h4>编辑计划</h4><p>动作勾选、目标区域、强度、风险和生成按钮。</p></div>
+            <div class="card"><div class="k">BOTTOM</div><h4>语音控制条</h4><p>波形、实时转写、理解状态、录音和停止。</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="flow" data-section>
+        <div class="section-head"><div><div class="index">SECTION 03</div><h2>核心任务流程与状态机</h2></div><button class="collapse">收起</button></div>
+        <div class="body">
+          <h3>主链路</h3>
+          <div class="flow">
+            <div class="step"><div class="num">01</div><b>导入</b><small>复制原图到项目包并生成缩略图。</small></div>
+            <div class="step"><div class="num">02</div><b>说话</b><small>采音、波形、临时文件与转写。</small></div>
+            <div class="step"><div class="num">03</div><b>计划</b><small>解析 JSON，呈现动作和风险。</small></div>
+            <div class="step"><div class="num">04</div><b>确认</b><small>修改强度、删除动作或澄清。</small></div>
+            <div class="step"><div class="num">05</div><b>执行</b><small>本地与远程任务编排、质量检查。</small></div>
+            <div class="step"><div class="num">06</div><b>导出</b><small>选择格式、尺寸、质量和元数据。</small></div>
+          </div>
+          <h3>会话状态</h3>
+          <div class="state"><span>idle</span><i>→</i><span>recording</span><i>→</i><span>transcribing</span><i>→</i><span>planning</span><i>→</i><span>awaitingConfirmation</span><i>→</i><span>processing</span><i>→</i><span>completed</span></div>
+          <p>任一异步状态可进入 <code>failed(retryable: Bool)</code> 或 <code>cancelled</code>；取消必须回到最近一个稳定版本，不留下半成品节点。</p>
+          <h3>编辑任务状态</h3>
+          <div class="state"><span>queued</span><i>→</i><span>preparingMask</span><i>→</i><span>runningLocal</span><i>/</i><span>uploading</span><i>→</i><span>remoteProcessing</span><i>→</i><span>qualityChecking</span><i>→</i><span>savingVersion</span><i>→</i><span>succeeded</span></div>
+          <div class="callout"><strong>取消语义：</strong>本地任务检查 <code>Task.isCancelled</code>；远程任务同时请求服务端取消。已经完成但尚未写入版本树的临时结果直接删除。</div>
+        </div>
+      </section>
+
+      <section class="section" id="architecture" data-section>
+        <div class="section-head"><div><div class="index">SECTION 04</div><h2>macOS 技术架构</h2></div><button class="collapse">收起</button></div>
+        <div class="body">
+          <div class="arch">
+            <div class="layer"><b>Presentation</b><span>SwiftUI Views、Commands、Window、Inspector、Sheets</span><small>只订阅 ViewState，不直接调用网络</small></div>
+            <div class="layer"><b>Application</b><span>WorkspaceStore、VoiceSessionStore、EditPipelineCoordinator</span><small>@MainActor + async/await</small></div>
+            <div class="layer"><b>Domain</b><span>EditPlan、EditOperation、VersionGraph、ProjectManifest</span><small>纯 Swift、可单元测试</small></div>
+            <div class="layer"><b>Local Services</b><span>AVAudioEngine、Vision、Core Image、Metal、FileWrapper</span><small>actor 隔离、可取消任务</small></div>
+            <div class="layer"><b>Remote Adapters</b><span>Transcription、Intent、Generative Edit、Job Polling</span><small>URLSession + Codable + Provider Protocol</small></div>
+            <div class="layer"><b>Persistence</b><span>.voiceedit 文档包、Keychain、UserDefaults、临时缓存</span><small>原图只读、派生版本内容寻址</small></div>
+          </div>
+          <h3>推荐技术选择</h3>
+          <div class="table-wrap"><table><thead><tr><th>领域</th><th>选择</th><th>原因</th><th>注意事项</th></tr></thead><tbody>
+            <tr><td>应用壳</td><td>SwiftUI App + DocumentGroup</td><td>原生窗口、打开/保存、多窗口和菜单体系</td><td>大文件写入放后台，不阻塞主线程</td></tr>
+            <tr><td>三栏布局</td><td>NavigationSplitView + Inspector</td><td>对应原型左栏/画布/右栏</td><td>窄窗口时锁定最小尺寸</td></tr>
+            <tr><td>画布</td><td>SwiftUI 外壳 + NSViewRepresentable</td><td>手势、滚动、光标和高性能绘制更可控</td><td>统一坐标系和图片 orientation</td></tr>
+            <tr><td>语音</td><td>AVAudioEngine</td><td>可访问输入节点并实时获取缓冲区</td><td>录音权限、输入设备切换、采样率转换</td></tr>
+            <tr><td>分割</td><td>Vision</td><td>人物与前景实例蒙版可在本地运行</td><td>能力不可用时回退手工蒙版或远程服务</td></tr>
+            <tr><td>基础处理</td><td>Core Image + 复用 CIContext</td><td>滤镜链延迟执行，适合实时预览</td><td>预览与最终导出复用同一滤镜图</td></tr>
+            <tr><td>高性能扩展</td><td>Metal / CIKernel</td><td>自定义遮罩融合和复杂算子</td><td>MVP 先不自写内核，性能不足再加</td></tr>
+            <tr><td>并发</td><td>Swift Concurrency + actor</td><td>隔离可变状态，支持取消和异步任务</td><td>所有 UI 状态更新回到 MainActor</td></tr>
+          </tbody></table></div>
+          <div class="callout warn"><strong>不要：</strong>把所有逻辑放进 ViewModel；在 SwiftUI View 中直接请求模型；用一张最终图片覆盖原图；在客户端保存生产 API Key；用轮询阻塞主线程。</div>
+        </div>
+      </section>
+
+      <section class="section" id="models" data-section>
+        <div class="section-head"><div><div class="index">SECTION 05</div><h2>领域模型、项目文件与状态</h2></div><button class="collapse">收起</button></div>
+        <div class="body">
+          <h3>核心 Swift 模型</h3>
+          <pre><button class="copy">复制</button><code>struct EditPlan: Codable, Identifiable, Sendable {
+    let id: UUID
+    var sourceTranscript: String
+    var operations: [EditOperation]
+    var globalConstraints: [EditConstraint]
+    var confidence: Double
+    var requiresConfirmation: Bool
+}
+
+enum EditOperation: Codable, Identifiable, Sendable {
+    case adjust(id: UUID, target: TargetRegion, parameters: AdjustmentParameters)
+    case crop(id: UUID, aspectRatio: Double?, rect: NormalizedRect?)
+    case removeObject(id: UUID, target: TargetRegion, prompt: String)
+    case replaceBackground(id: UUID, prompt: String, preserveShadow: Bool)
+    case enhanceSky(id: UUID, strength: Double)
+    case lockRegion(id: UUID, target: TargetRegion)
+}
+
+enum TargetRegion: Codable, Sendable {
+    case wholeImage, person, foreground, background, sky
+    case generatedMask(maskID: UUID)
+    case userSelection(NormalizedRect)
+}</code></pre>
+          <h3>项目包格式</h3>
+          <pre class="tree"><code>旅行照片.voiceedit/
+├── manifest.json                 # 项目元数据、当前版本、版本图
+├── assets/
+│   ├── original.heic             # 只读原图
+│   ├── thumbnail.jpg
+│   └── references/               # 可选参考图
+├── versions/
+│   ├── &lt;sha256&gt;.json             # 参数、计划、父节点、来源
+│   └── &lt;sha256&gt;.jpg              # 仅生成式或已扁平化结果
+├── masks/
+│   └── &lt;uuid&gt;.png
+├── audio/                        # 默认任务结束即删除，可配置保留
+└── cache/                        # 可安全清理，不参与项目语义</code></pre>
+          <h3>版本存储规则</h3>
+          <ul class="checks">
+            <li>确定性调整只保存参数与父版本引用，不重复写整张图。</li>
+            <li>生成式结果保存为新的内容寻址资产，并记录模型来源摘要。</li>
+            <li>缩略图单独缓存，删除缓存后可从版本重建。</li>
+            <li><code>manifest.json</code> 采用 schemaVersion；迁移必须幂等。</li>
+            <li>保存使用临时目录 + 原子替换，避免崩溃损坏项目。</li>
+          </ul>
+          <h3>EditPlan JSON 示例</h3>
+          <pre><button class="copy">复制</button><code>{
+  "id": "A64A4C3D-20D7-4D54-A9D4-1EFCDE437A53",
+  "sourceTranscript": "去掉后面的路人，天空通透一点，人物别动。",
+  "operations": [
+    {"type":"removeObject","target":{"semantic":"backgroundPeople"},"prompt":"移除背景路人并自然补全街道"},
+    {"type":"enhanceSky","strength":0.35},
+    {"type":"lockRegion","target":{"semantic":"person"}}
+  ],
+  "globalConstraints": ["preserveIdentity","preserveText"],
+  "confidence": 0.91,
+  "requiresConfirmation": false
+}</code></pre>
+        </div>
+      </section>
+
+      <section class="section" id="interfaces" data-section>
+        <div class="section-head"><div><div class="index">SECTION 06</div><h2>可替换协议与服务端接口</h2></div><button class="collapse">收起</button></div>
+        <div class="body">
+          <h3>客户端协议</h3>
+          <pre><button class="copy">复制</button><code>protocol SpeechTranscribing: Sendable {
+    func transcribe(audioURL: URL, locale: Locale) async throws -&gt; Transcript
+}
+
+protocol IntentPlanning: Sendable {
+    func plan(transcript: String, imageContext: ImageContext) async throws -&gt; EditPlan
+}
+
+protocol ImageSegmenting: Sendable {
+    func segment(imageURL: URL, target: SegmentationTarget) async throws -&gt; MaskAsset
+}
+
+protocol LocalImageEditing: Sendable {
+    func preview(source: ImageSource, plan: EditPlan, size: CGSize) async throws -&gt; CGImage
+    func render(source: ImageSource, plan: EditPlan) async throws -&gt; RenderedAsset
+}
+
+protocol GenerativeEditing: Sendable {
+    func submit(source: URL, mask: URL?, operation: EditOperation) async throws -&gt; EditJob
+    func updates(for job: EditJob) -&gt; AsyncThrowingStream&lt;EditJobUpdate, Error&gt;
+    func cancel(jobID: String) async
+}
+
+protocol ProjectPersisting: Sendable {
+    func load(from wrapper: FileWrapper) async throws -&gt; ProjectSnapshot
+    func fileWrapper(for snapshot: ProjectSnapshot) async throws -&gt; FileWrapper
+}</code></pre>
+          <h3>服务端代理 API</h3>
+          <div class="table-wrap"><table><thead><tr><th>端点</th><th>用途</th><th>请求</th><th>响应</th></tr></thead><tbody>
+            <tr><td>POST /v1/transcriptions</td><td>音频转写</td><td>multipart audio + locale</td><td>Transcript</td></tr>
+            <tr><td>POST /v1/edit-plans</td><td>生成结构化计划</td><td>transcript + imageContext</td><td>EditPlan JSON</td></tr>
+            <tr><td>POST /v1/edit-jobs</td><td>提交生成式编辑</td><td>sourceAsset + mask + operation</td><td>jobID + estimatedState</td></tr>
+            <tr><td>GET /v1/edit-jobs/{id}</td><td>查询状态</td><td>jobID</td><td>progress + resultURL / error</td></tr>
+            <tr><td>DELETE /v1/edit-jobs/{id}</td><td>取消任务</td><td>jobID</td><td>204</td></tr>
+          </tbody></table></div>
+          <h3>错误模型</h3>
+          <pre><button class="copy">复制</button><code>struct ServiceErrorPayload: Codable {
+    let code: String              // e.g. RATE_LIMITED, UNSUPPORTED_EDIT
+    let message: String           // 可显示给用户的简短信息
+    let retryable: Bool
+    let retryAfterSeconds: Double?
+    let traceID: String
+}</code></pre>
+          <ul class="checks"><li>客户端为每个请求生成 requestID，重试时携带 idempotency key。</li><li>上传前去除不必要 EXIF/GPS；服务端返回短期签名 URL。</li><li>对 EditPlan 执行严格 schema 校验，不让未知操作进入执行管线。</li><li>Mock Provider 使用本地固定 JSON 和示例结果，接口完全一致。</li></ul>
+        </div>
+      </section>
+
+      <section class="section" id="structure" data-section>
+        <div class="section-head"><div><div class="index">SECTION 07</div><h2>Xcode 工程目录与所有权</h2></div><button class="collapse">收起</button></div>
+        <div class="body">
+          <pre class="tree"><code>VoiceEdit/
+├── App/
+│   ├── VoiceEditApp.swift
+│   ├── AppCommands.swift
+│   └── AppEnvironment.swift
+├── Features/
+│   ├── Workspace/        # 三栏主界面、toolbar、window state
+│   ├── ProjectSidebar/   # 项目与版本缩略图
+│   ├── Canvas/           # NSViewRepresentable、缩放、对比、蒙版
+│   ├── Voice/            # 录音、波形、转写状态
+│   ├── EditPlan/         # 计划卡、强度、确认/澄清
+│   ├── VersionHistory/   # 版本图、undo/redo
+│   ├── Export/           # 格式、尺寸、质量、元数据
+│   └── Settings/
+├── Domain/
+│   ├── Models/
+│   ├── Protocols/
+│   ├── EditPipelineCoordinator.swift
+│   └── VersionGraph.swift
+├── Infrastructure/
+│   ├── Audio/            # AVAudioEngine
+│   ├── Vision/           # Vision segmentation
+│   ├── Imaging/          # Core Image / Metal
+│   ├── Networking/       # URLSession、auth、job polling
+│   ├── Persistence/      # Document、FileWrapper、migration
+│   └── Security/         # Keychain、redaction
+├── Providers/
+│   ├── Mock/
+│   └── Remote/
+├── Resources/
+│   ├── Assets.xcassets
+│   ├── Localizable.xcstrings
+│   └── SampleProject/
+├── VoiceEditTests/
+│   ├── Domain/
+│   ├── Infrastructure/
+│   └── Fixtures/
+└── VoiceEditUITests/</code></pre>
+          <h3>依赖方向</h3>
+          <div class="callout"><strong>允许：</strong>Features → Domain Protocols；Infrastructure → Domain；App 负责组装。<br><strong>禁止：</strong>Domain import SwiftUI；Feature 直接 new Remote Provider；Infrastructure 反向依赖 UI。</div>
+          <h3>最低工程配置</h3>
+          <ul class="checks"><li>App Sandbox 开启；用户选择文件的读写权限；麦克风权限描述。</li><li>Universal 架构；Debug 使用 Mock Provider，Release 由配置注入远程 Provider。</li><li>SwiftLint 非必须；优先保证零警告、严格并发检查和测试可运行。</li><li>CI 至少执行 build、unit tests、文档包读写回归。</li></ul>
+        </div>
+      </section>
+
+      <section class="section" id="tickets" data-section>
+        <div class="section-head"><div><div class="index">SECTION 08</div><h2>可交给大模型的开发批次</h2></div><button class="collapse">收起</button></div>
+        <div class="body">
+          <p class="lead">每个批次都要求先实现、再测试、最后给出变更摘要。上一批未通过验收，不进入下一批。</p>
+          <details class="ticket" open><summary>批次 1：工程骨架与可点击原型（无真实 AI）</summary><div>
+            <b>目标：</b>创建可运行的 macOS 工程，像已确认原型一样完成三栏布局与 Mock 全流程。
+            <ul><li>创建 DocumentGroup 和 .voiceedit UTType。</li><li>实现 ProjectSidebar、Canvas、EditPlanInspector、VoiceCommandBar。</li><li>导入示例图片；实现前后对比滑块和版本缩略图。</li><li>Mock 语音转写、EditPlan 和生成结果；所有按钮有状态。</li><li>加入菜单：新建、打开、保存、撤销、重做、导出。</li></ul>
+            <b>验收：</b>全新 Mac 上无需 API Key 即可跑通“导入 → 说话模拟 → 计划 → 预览 → 版本 → 导出模拟”。
+          </div></details>
+          <details class="ticket"><summary>批次 2：项目持久化、本地图像与语音采集</summary><div>
+            <ul><li>实现项目包、manifest schema、原子保存与恢复。</li><li>AVAudioEngine 录音、输入设备、波形、权限和取消。</li><li>Core Image 本地调整、缩放预览与最终渲染。</li><li>Vision 人物/前景蒙版，画布展示半透明遮罩。</li><li>实现版本图与 UndoManager，至少 30 个节点。</li></ul>
+            <b>验收：</b>关闭并重开项目状态不丢；本地编辑与导出像素方向一致；取消录音不残留文件。
+          </div></details>
+          <details class="ticket"><summary>批次 3：真实转写、计划与生成式任务</summary><div>
+            <ul><li>实现 Remote Provider 和服务端代理认证。</li><li>严格解码 EditPlan；未知操作拒绝执行并显示原因。</li><li>把本地操作和远程操作编排进统一管线。</li><li>生成式任务支持上传、进度、取消、重试和结果校验。</li><li>失败时回到稳定版本，不新增脏节点。</li></ul>
+            <b>验收：</b>网络断开、超时、限流、无效 JSON 和服务端失败均有明确 UI 与可重试路径。
+          </div></details>
+          <details class="ticket"><summary>批次 4：导出、性能、隐私与发布准备</summary><div>
+            <ul><li>JPG/PNG、尺寸、质量、色彩与元数据控制。</li><li>大图预览缓存、缩略图、内存告警和任务取消。</li><li>Keychain、日志脱敏、缓存清理、一键删除项目。</li><li>键盘快捷键、VoiceOver 标签、深浅色和错误提示。</li><li>补齐单元测试、UI 测试和示例项目。</li></ul>
+            <b>验收：</b>连续完成 20 次编辑无明显内存持续增长；原图零覆盖；所有 P0 用例通过。
+          </div></details>
+          <h3>明确推迟的功能</h3>
+          <div class="grid3"><div class="card p2"><div class="k">P1</div><h4>批量处理</h4><p>复用单图 EditPlan，但需要队列、逐图复核和异常隔离。</p></div><div class="card p2"><div class="k">P1</div><h4>手工蒙版画笔</h4><p>待自动分割质量验证后再加入涂抹、擦除和羽化。</p></div><div class="card p2"><div class="k">P2</div><h4>团队与云同步</h4><p>需要账户、权限、冲突合并和资产生命周期设计。</p></div></div>
+        </div>
+      </section>
+
+      <section class="section" id="tests" data-section>
+        <div class="section-head"><div><div class="index">SECTION 09</div><h2>测试矩阵与完成定义</h2></div><button class="collapse">收起</button></div>
+        <div class="body">
+          <div class="table-wrap"><table><thead><tr><th>层级</th><th>覆盖对象</th><th>关键用例</th><th>门禁</th></tr></thead><tbody>
+            <tr><td>Unit</td><td>EditPlan、VersionGraph、迁移、错误映射</td><td>未知操作、分支撤销、重复任务、schema 升级</td><td>Domain 关键逻辑全覆盖</td></tr>
+            <tr><td>Service</td><td>音频、Vision、Core Image、持久化</td><td>无权限、坏图片、方向、取消、原子保存</td><td>Fixture 稳定、无网络依赖</td></tr>
+            <tr><td>Contract</td><td>Remote Provider</td><td>成功、限流、超时、错误 JSON、重试幂等</td><td>Mock Server 可复现</td></tr>
+            <tr><td>Snapshot</td><td>核心 SwiftUI 状态</td><td>空项目、录音、计划、处理中、失败、完成</td><td>深浅色均检查</td></tr>
+            <tr><td>UI</td><td>用户主链路</td><td>导入 → 计划 → 预览 → 版本 → 导出</td><td>在 CI 可重复运行</td></tr>
+            <tr><td>Manual</td><td>真实 Mac 体验</td><td>麦克风、拖放、菜单、快捷键、Retina、大图</td><td>发布前清单签字</td></tr>
+          </tbody></table></div>
+          <h3>P0 验收清单</h3>
+          <div class="grid2"><ul class="checks"><li>首次启动可创建项目并导入图片。</li><li>原图无法被编辑管线直接覆盖。</li><li>录音权限拒绝后可改用文本指令。</li><li>转写文本可修改后重新生成计划。</li><li>计划中单项操作可禁用和调强度。</li><li>处理任务可取消且回到稳定版本。</li></ul><ul class="checks"><li>前后对比、缩放和平移同时可用。</li><li>撤销/重做与版本栏选择保持一致。</li><li>项目重新打开后版本历史完整。</li><li>导出 JPG/PNG 尺寸和方向正确。</li><li>无生产密钥进入 App Bundle。</li><li>日志不包含完整音频、图片或敏感转写。</li></ul></div>
+          <div class="done"><strong>Definition of Done：</strong>工程能在目标 macOS 上从干净 checkout 构建；Mock 模式无需外部服务；所有 P0 自动测试通过；主链路手工验收通过；没有覆盖原图、泄露密钥或不可恢复项目的缺陷。</div>
+        </div>
+      </section>
+
+      <section class="section" id="agent" data-section>
+        <div class="section-head"><div><div class="index">SECTION 10</div><h2>给编码大模型的执行说明</h2></div><button class="collapse">收起</button></div>
+        <div class="body">
+          <p class="lead">把下面的主提示词与“批次 1”一起交给编码模型。后续每次只给一个批次，并要求它读取当前仓库而不是重建工程。</p>
+          <pre><button class="copy">复制</button><code>你正在实现一个原生 macOS 应用“声修 VoiceEdit”。
+
+产品目标：用户导入照片，用语音表达修改需求，确认结构化编辑计划，生成可撤销预览，继续迭代并导出。视觉布局必须匹配规格中的已确认原型：左侧项目/版本，中间图片画布，右侧编辑计划，底部语音控制条。
+
+技术约束：
+1. 使用 SwiftUI + 必要的 AppKit bridge，目标 macOS 14+。
+2. 使用 DocumentGroup 管理 .voiceedit 项目包。
+3. Domain 层不得依赖 SwiftUI；AI 能力必须通过 Protocol 注入。
+4. 第一阶段必须提供 Mock Provider，不能要求 API Key 才能运行。
+5. 原图只读；编辑必须产生版本节点；异步任务支持取消。
+6. 使用 Swift Concurrency，不在主线程做图像、文件或网络重活。
+7. 不添加未经规格允许的功能，不使用第三方依赖，除非先解释必要性。
+
+工作方式：
+- 开始前检查仓库和已有实现，列出本批次涉及的文件。
+- 只完成当前批次，不提前实现后续能力。
+- 每个领域模型和服务写最小测试。
+- 完成后运行 build 和 tests，修复失败。
+- 最终汇报：实现内容、文件、测试结果、已知限制、下一批前置条件。
+
+当前任务：执行规格中的“批次 1：工程骨架与可点击原型”。</code></pre>
+          <h3>大模型不得自行改变的决策</h3>
+          <ul class="checks"><li>不能把原生 macOS 改成 Electron、WebView 或跨平台框架。</li><li>不能把 Mock Provider 删除并直接绑定某一模型厂商。</li><li>不能为赶进度跳过项目包、版本模型或取消语义。</li><li>不能把 API Key 写进源码、plist 或 UserDefaults。</li><li>不能用最终图片覆盖原图或让 UI 绕过 EditPipelineCoordinator。</li></ul>
+          <h3>每批回传格式</h3>
+          <pre><code>## 本批完成
+- ...
+## 变更文件
+- path: purpose
+## 验证
+- build: pass/fail
+- tests: N passed / N failed
+## 尚未完成
+- ...
+## 下一批前置条件
+- ...</code></pre>
+        </div>
+      </section>
+
+      <section class="section" id="sources" data-section>
+        <div class="section-head"><div><div class="index">APPENDIX A</div><h2>官方技术依据</h2></div><button class="collapse">收起</button></div>
+        <div class="body">
+          <ul class="checks">
+            <li><a href="https://developer.apple.com/documentation/swiftui/documents">SwiftUI Documents</a>：文档型应用的打开、保存与多窗口行为。</li>
+            <li><a href="https://developer.apple.com/documentation/technotes/tn3154-adopting-swiftui-navigation-split-view">NavigationSplitView</a>：macOS 三栏导航结构。</li>
+            <li><a href="https://developer.apple.com/documentation/avfaudio/avaudioengine">AVAudioEngine</a>：实时音频节点与输入处理。</li>
+            <li><a href="https://developer.apple.com/documentation/vision">Vision</a>：人物、前景分割与图像分析。</li>
+            <li><a href="https://developer.apple.com/documentation/coreimage">Core Image</a>：滤镜链、CIImage 与高性能图像处理。</li>
+            <li><a href="https://developer.apple.com/documentation/coreimage/processing-an-image-using-built-in-filters">Processing an Image Using Built-in Filters</a>：复用 CIContext 与延迟渲染。</li>
+          </ul>
+          <p class="lead">本文对架构的组合与优先级属于产品工程建议；最终 API 可用性应以目标 macOS SDK 和 Xcode 构建结果为准。</p>
+        </div>
+      </section>
+    </div>
+    <footer>声修 VoiceEdit · macOS 桌面版开发规格 v1.0 · 单文件本地 HTML</footer>
+  </main>
+
+  <script>
+    const $=(s,p=document)=>p.querySelector(s), $$=(s,p=document)=>[...p.querySelectorAll(s)];
+    const sidebar=$('#sidebar'), sections=$$('[data-section]'), search=$('#search');
+    $('#menuBtn').onclick=()=>sidebar.classList.toggle('open');
+    $$('.nav a').forEach(a=>a.onclick=()=>sidebar.classList.remove('open'));
+    $('#themeBtn').onclick=e=>{const d=document.documentElement.dataset.theme!=='dark';document.documentElement.dataset.theme=d?'dark':'light';e.currentTarget.textContent=d?'浅色':'深色';localStorage.setItem('ve-dev-theme',d?'dark':'light')};
+    const st=localStorage.getItem('ve-dev-theme');if(st){document.documentElement.dataset.theme=st;$('#themeBtn').textContent=st==='dark'?'浅色':'深色'}
+    $$('.collapse').forEach(b=>b.onclick=()=>{const body=$('.body',b.closest('.section'));body.hidden=!body.hidden;b.textContent=body.hidden?'展开':'收起'});
+    $('#expandBtn').onclick=()=>{$$('.section .body').forEach(x=>x.hidden=false);$$('.collapse').forEach(x=>x.textContent='收起')};
+    $$('.copy').forEach(b=>b.onclick=async()=>{await navigator.clipboard.writeText($('code',b.parentElement).innerText);const t=b.textContent;b.textContent='已复制';setTimeout(()=>b.textContent=t,1200)});
+    const clear=()=>$$('mark').forEach(m=>m.replaceWith(document.createTextNode(m.textContent)));
+    search.oninput=()=>{clear();const q=search.value.trim().toLowerCase();sections.forEach(s=>s.hidden=false);if(!q)return;sections.forEach(s=>{const hit=s.textContent.toLowerCase().includes(q);s.hidden=!hit;if(hit)$$('p,li,td,h2,h3,h4',s).forEach(el=>{if(el.children.length)return;const t=el.textContent,i=t.toLowerCase().indexOf(q);if(i<0)return;const m=document.createElement('mark');m.textContent=t.slice(i,i+q.length);el.replaceChildren(t.slice(0,i),m,t.slice(i+q.length))})})};
+    $('#downloadBtn').onclick=()=>{search.value='';clear();sections.forEach(s=>s.hidden=false);const blob=new Blob(['<!doctype html>\n'+document.documentElement.outerHTML],{type:'text/html;charset=utf-8'}),u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download='VoiceEdit_macOS_Development_Spec.html';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+    const obs=new IntersectionObserver(es=>es.filter(x=>x.isIntersecting).slice(0,1).forEach(e=>$$('.nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+e.target.id))),{rootMargin:'-18% 0px -68% 0px'});sections.forEach(s=>obs.observe(s));
+  </script>
+</body>
+</html>

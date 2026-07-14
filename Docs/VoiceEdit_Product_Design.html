@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="声修 VoiceEdit - 用自然语音完成专业修图的 AI 产品设计文档" />
+  <title>声修 VoiceEdit｜产品设计文档</title>
+  <style>
+    :root {
+      --bg: #f3f7fb;
+      --panel: rgba(255,255,255,.92);
+      --panel-solid: #fff;
+      --ink: #10253f;
+      --muted: #64748b;
+      --line: #dbe5ef;
+      --brand: #2677c9;
+      --brand-2: #0e4f8d;
+      --brand-soft: #e9f3fc;
+      --green: #19785a;
+      --amber: #a46108;
+      --red: #a83242;
+      --shadow: 0 18px 50px rgba(28, 72, 112, .10);
+      --radius: 18px;
+      --sidebar: 286px;
+      --content: 1040px;
+    }
+    [data-theme="dark"] {
+      --bg: #09111d;
+      --panel: rgba(16,29,47,.94);
+      --panel-solid: #101d2f;
+      --ink: #edf5ff;
+      --muted: #9bb0c6;
+      --line: #293b50;
+      --brand: #6bb7ff;
+      --brand-2: #a6d2ff;
+      --brand-soft: #152f49;
+      --green: #66d2ac;
+      --amber: #f7be64;
+      --red: #ff8b9b;
+      --shadow: 0 18px 50px rgba(0,0,0,.28);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 4% 0%, rgba(38,119,201,.11), transparent 26rem),
+        radial-gradient(circle at 100% 16%, rgba(30,160,125,.08), transparent 23rem),
+        var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      line-height: 1.68;
+    }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; }
+    .skip-link { position: fixed; left: 12px; top: -60px; z-index: 100; padding: 8px 12px; background: var(--panel-solid); border-radius: 8px; }
+    .skip-link:focus { top: 12px; }
+    .shell { min-height: 100vh; }
+    .sidebar {
+      position: fixed; inset: 0 auto 0 0; z-index: 20;
+      width: var(--sidebar); padding: 22px 18px;
+      background: var(--panel); backdrop-filter: blur(18px);
+      border-right: 1px solid var(--line); overflow-y: auto;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 4px 8px 19px; border-bottom: 1px solid var(--line); }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; color: white; background: linear-gradient(145deg,var(--brand),var(--brand-2)); border-radius: 12px; box-shadow: 0 8px 22px rgba(38,119,201,.25); font-weight: 800; }
+    .brand strong { display:block; font-size: 15px; letter-spacing:.02em; }
+    .brand span { display:block; color:var(--muted); font-size:12px; }
+    .search { position: relative; margin: 18px 4px 12px; }
+    .search input { width:100%; padding:10px 12px 10px 35px; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:11px; outline:none; }
+    .search input:focus { border-color:var(--brand); box-shadow:0 0 0 3px rgba(38,119,201,.13); }
+    .search:before { content:"⌕"; position:absolute; left:12px; top:7px; color:var(--muted); font-size:18px; }
+    .nav-title { padding: 10px 9px 5px; color:var(--muted); font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; }
+    nav a { display:flex; gap:9px; align-items:center; padding:8px 10px; margin:2px 0; text-decoration:none; color:var(--muted); border-radius:10px; font-size:13px; }
+    nav a:hover, nav a.active { color:var(--brand-2); background:var(--brand-soft); }
+    nav .num { width:23px; color:var(--brand); font-variant-numeric:tabular-nums; }
+    .side-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:17px 4px 4px; border-top:1px solid var(--line); margin-top:16px; }
+    .btn { border:1px solid var(--line); background:var(--panel-solid); border-radius:10px; padding:8px 10px; cursor:pointer; transition:.18s ease; }
+    .btn:hover { transform:translateY(-1px); border-color:var(--brand); }
+    .btn.primary { color:white; border-color:var(--brand); background:var(--brand); }
+    .main { margin-left:var(--sidebar); }
+    .hero { position:relative; padding:72px max(32px, calc((100vw - var(--sidebar) - var(--content))/2)) 48px; overflow:hidden; }
+    .hero:after { content:""; position:absolute; width:330px; height:330px; border:54px solid rgba(38,119,201,.07); border-radius:50%; right:-110px; top:-120px; pointer-events:none; }
+    .eyebrow { color:var(--brand); font-weight:750; letter-spacing:.12em; font-size:12px; }
+    h1 { max-width:820px; margin:10px 0 14px; font-size:clamp(38px,5vw,70px); line-height:1.04; letter-spacing:-.04em; }
+    .hero p { max-width:790px; font-size:19px; color:var(--muted); }
+    .meta-row { display:flex; flex-wrap:wrap; gap:9px; margin-top:26px; }
+    .chip { display:inline-flex; align-items:center; gap:7px; padding:7px 11px; border:1px solid var(--line); background:var(--panel); border-radius:999px; color:var(--muted); font-size:12px; }
+    .dot { width:7px; height:7px; border-radius:50%; background:var(--green); }
+    .hero-grid { display:grid; grid-template-columns:1.2fr .8fr; gap:18px; max-width:var(--content); margin-top:34px; }
+    .hero-card { padding:21px 23px; border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); box-shadow:var(--shadow); }
+    .hero-card .label { color:var(--brand); font-size:12px; font-weight:750; }
+    .hero-card p { font-size:15px; margin:8px 0 0; color:var(--ink); }
+    .content { max-width:var(--content); margin:auto; padding:0 32px 80px; }
+    section { scroll-margin-top:24px; margin:20px 0; padding:34px; border:1px solid var(--line); border-radius:var(--radius); background:var(--panel); box-shadow:var(--shadow); }
+    section[hidden] { display:none; }
+    .section-head { display:flex; align-items:flex-start; justify-content:space-between; gap:18px; margin-bottom:20px; }
+    .section-index { color:var(--brand); font-size:12px; font-weight:800; letter-spacing:.12em; }
+    h2 { margin:4px 0 0; font-size:30px; line-height:1.2; letter-spacing:-.02em; }
+    h3 { margin:26px 0 11px; color:var(--brand-2); font-size:19px; }
+    .collapse { flex:none; border:0; background:var(--brand-soft); color:var(--brand-2); border-radius:10px; padding:7px 10px; cursor:pointer; }
+    .lead { margin-top:0; color:var(--muted); font-size:16px; }
+    .callout { margin:18px 0; padding:17px 19px; border-left:4px solid var(--brand); background:var(--brand-soft); border-radius:0 12px 12px 0; }
+    .callout strong { color:var(--brand-2); }
+    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+    .card { padding:17px; border:1px solid var(--line); border-radius:14px; background:var(--panel-solid); }
+    .card .kicker { color:var(--brand); font-size:11px; font-weight:800; letter-spacing:.08em; }
+    .card h4 { margin:6px 0; font-size:16px; }
+    .card p { margin:0; color:var(--muted); font-size:13px; }
+    .persona-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+    .persona { padding:18px; border:1px solid var(--line); border-radius:14px; background:linear-gradient(145deg,var(--panel-solid),var(--brand-soft)); }
+    .persona b { display:block; font-size:16px; }
+    .persona span { color:var(--muted); font-size:13px; }
+    .flow { display:grid; grid-template-columns:repeat(5,1fr); gap:9px; margin:18px 0; }
+    .step { position:relative; min-height:104px; padding:14px; border:1px solid var(--line); border-radius:14px; background:var(--panel-solid); }
+    .step:not(:last-child):after { content:"›"; position:absolute; right:-8px; top:36px; z-index:2; color:var(--brand); font-size:22px; }
+    .step .n { color:var(--brand); font-size:11px; font-weight:800; }
+    .step b { display:block; margin:4px 0; }
+    .step small { color:var(--muted); line-height:1.45; }
+    .quote { padding:20px; border:1px dashed var(--brand); border-radius:14px; color:var(--brand-2); font-size:18px; }
+    .table-wrap { margin:12px 0 20px; overflow:auto; border:1px solid var(--line); border-radius:14px; }
+    table { width:100%; border-collapse:collapse; min-width:680px; font-size:13px; }
+    th, td { padding:11px 13px; border-bottom:1px solid var(--line); vertical-align:top; text-align:left; }
+    th { position:sticky; top:0; color:var(--brand-2); background:var(--brand-soft); font-weight:750; }
+    tr:last-child td { border-bottom:0; }
+    .tag { display:inline-block; padding:2px 7px; border-radius:999px; background:var(--brand-soft); color:var(--brand-2); font-size:11px; white-space:nowrap; }
+    .tag.p0 { color:var(--green); }
+    .architecture { display:grid; gap:9px; margin:18px 0; }
+    .layer { display:grid; grid-template-columns:150px 1fr 260px; gap:15px; align-items:center; padding:13px 15px; border:1px solid var(--line); border-radius:13px; background:var(--panel-solid); }
+    .layer b { color:var(--brand-2); }
+    .layer span, .layer small { color:var(--muted); }
+    .metric-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+    .metric { padding:17px; text-align:center; border:1px solid var(--line); border-radius:14px; background:var(--panel-solid); }
+    .metric strong { display:block; color:var(--brand); font-size:28px; line-height:1.2; }
+    .metric span { color:var(--muted); font-size:12px; }
+    .timeline { display:grid; gap:10px; }
+    .phase { display:grid; grid-template-columns:105px 95px 1fr; gap:14px; align-items:start; padding:14px 16px; border:1px solid var(--line); border-radius:13px; background:var(--panel-solid); }
+    .phase b { color:var(--brand-2); }
+    .phase time { color:var(--muted); font-size:12px; }
+    ul.clean { padding-left:20px; }
+    ul.clean li { margin:6px 0; }
+    mark { color:inherit; background:#ffe680; border-radius:3px; padding:0 2px; }
+    .edit-banner { display:none; position:fixed; right:20px; bottom:20px; z-index:50; padding:11px 14px; color:white; background:var(--green); border-radius:12px; box-shadow:var(--shadow); font-size:13px; }
+    body.editing .edit-banner { display:block; }
+    body.editing [data-editable], body.editing .section-body { outline:1px dashed rgba(25,120,90,.5); outline-offset:3px; border-radius:4px; }
+    footer { padding:28px 32px 55px; text-align:center; color:var(--muted); font-size:12px; }
+    @media (max-width: 980px) {
+      :root { --sidebar: 0px; }
+      .sidebar { transform:translateX(-100%); transition:.22s ease; width:286px; }
+      .sidebar.open { transform:translateX(0); }
+      .main { margin-left:0; }
+      .hero { padding:64px 24px 36px; }
+      .content { padding:0 18px 70px; }
+      .mobile-menu { display:block !important; }
+      .hero-grid, .grid { grid-template-columns:1fr; }
+      .flow { grid-template-columns:1fr 1fr; }
+      .step:after { display:none; }
+      .layer { grid-template-columns:1fr; gap:3px; }
+      .metric-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media (max-width: 620px) {
+      section { padding:24px 18px; }
+      h1 { font-size:42px; }
+      h2 { font-size:25px; }
+      .persona-grid, .flow, .metric-grid { grid-template-columns:1fr; }
+      .phase { grid-template-columns:1fr; gap:3px; }
+    }
+    .mobile-menu { display:none; position:fixed; left:14px; top:14px; z-index:40; box-shadow:var(--shadow); }
+    @media print {
+      body { background:white; }
+      .sidebar, .mobile-menu, .collapse, .edit-banner { display:none !important; }
+      .main { margin:0; }
+      .hero { padding:34px 0 24px; }
+      .content { max-width:none; padding:0; }
+      section { box-shadow:none; break-inside:avoid; border-color:#ccd6e0; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到正文</a>
+  <button class="btn mobile-menu" id="menuBtn" aria-label="打开目录">目录</button>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="文档导航">
+      <div class="brand">
+        <div class="brand-mark">声</div>
+        <div><strong>声修 VoiceEdit</strong><span>产品设计文档 · v1.0</span></div>
+      </div>
+      <div class="search"><input id="searchInput" type="search" placeholder="搜索文档内容…" aria-label="搜索文档" /></div>
+      <div class="nav-title">目录</div>
+      <nav id="nav">
+        <a href="#overview"><span class="num">01</span>产品概述</a>
+        <a href="#users"><span class="num">02</span>用户与场景</a>
+        <a href="#experience"><span class="num">03</span>体验与交互</a>
+        <a href="#requirements"><span class="num">04</span>MVP 功能</a>
+        <a href="#architecture"><span class="num">05</span>AI 与技术</a>
+        <a href="#safety"><span class="num">06</span>安全与隐私</a>
+        <a href="#metrics"><span class="num">07</span>指标与实验</a>
+        <a href="#roadmap"><span class="num">08</span>路线图</a>
+        <a href="#risks"><span class="num">09</span>风险与决策</a>
+        <a href="#appendix"><span class="num">A</span>附录</a>
+      </nav>
+      <div class="side-actions">
+        <button class="btn" id="themeBtn">深色</button>
+        <button class="btn" id="printBtn">打印</button>
+        <button class="btn" id="editBtn">编辑</button>
+        <button class="btn primary" id="saveBtn">下载</button>
+      </div>
+    </aside>
+
+    <main class="main" id="main">
+      <header class="hero">
+        <div class="eyebrow">PRODUCT DESIGN DOCUMENT</div>
+        <h1 data-editable>声修 VoiceEdit</h1>
+        <p data-editable>用自然语音表达想要的效果，由系统理解意图、展示计划并执行可撤销的专业修图。</p>
+        <div class="meta-row">
+          <span class="chip"><span class="dot"></span>概念方案 / 可立项评审</span>
+          <span class="chip">桌面端优先</span>
+          <span class="chip">普通话 + 中英混说</span>
+          <span class="chip">2026-07-13</span>
+        </div>
+        <div class="hero-grid">
+          <div class="hero-card"><div class="label">一句话定义</div><p data-editable>用户说“把天空调得更通透，人物皮肤自然一点，别磨得太假”，系统拆解对象、动作、程度与限制，生成预览后支持继续用语音微调。</p></div>
+          <div class="hero-card"><div class="label">核心原则</div><p data-editable>先理解，再执行；结果可预览、可解释、可撤销。</p></div>
+        </div>
+      </header>
+
+      <div class="content" id="docContent">
+        <section id="overview" data-section>
+          <div class="section-head"><div><div class="section-index">SECTION 01</div><h2 data-editable>产品概述</h2></div><button class="collapse" aria-expanded="true">收起</button></div>
+          <div class="section-body">
+            <p class="lead" data-editable>传统修图软件要求用户先学习工具、图层和参数，再表达想要的效果。声修把入口改成自然语音，图形界面负责预览、确认与精调。</p>
+            <div class="callout"><strong>产品愿景</strong> 让不会专业修图的人也能获得可控的专业结果，让专业用户把时间从重复操作转向审美判断。</div>
+            <h3>核心价值</h3>
+            <div class="grid">
+              <article class="card"><div class="kicker">NATURAL</div><h4>表达更自然</h4><p>不用记工具名与参数，直接描述对象、感觉和限制条件。</p></article>
+              <article class="card"><div class="kicker">CONTROL</div><h4>结果更可控</h4><p>先展示编辑计划、影响区域和风险，再生成可比较预览。</p></article>
+              <article class="card"><div class="kicker">ITERATION</div><h4>迭代更快速</h4><p>一句话继续调整，会话历史保留上下文、版本和分支。</p></article>
+            </div>
+            <h3>产品边界</h3>
+            <div class="table-wrap"><table><thead><tr><th>范围</th><th>内容</th></tr></thead><tbody>
+              <tr><td><span class="tag p0">首发要做</span></td><td>照片增强、局部修饰、背景处理、构图调整、风格统一、轻量批处理。</td></tr>
+              <tr><td><span class="tag">暂不覆盖</span></td><td>完整视频剪辑、复杂矢量设计、工业级印前、从零生成整套商业视觉。</td></tr>
+              <tr><td><span class="tag">产品承诺</span></td><td>不承诺一次指令完全命中；承诺低成本确认、连续纠偏和可靠回退。</td></tr>
+            </tbody></table></div>
+          </div>
+        </section>
+
+        <section id="users" data-section>
+          <div class="section-head"><div><div class="section-index">SECTION 02</div><h2 data-editable>用户与核心场景</h2></div><button class="collapse" aria-expanded="true">收起</button></div>
+          <div class="section-body">
+            <div class="persona-grid">
+              <div class="persona"><b>内容创作者 · P0</b><span>社媒封面、人像与生活方式图片；需要快、稳定且风格统一。</span></div>
+              <div class="persona"><b>电商运营 · P0</b><span>商品图清理、背景统一和批量调整；重复劳动多。</span></div>
+              <div class="persona"><b>普通消费者 · P0</b><span>旅行、人像与家庭照片；不会使用专业软件。</span></div>
+              <div class="persona"><b>摄影师 / 设计师 · P1</b><span>初筛、校色与客户反馈；希望减少低价值微调。</span></div>
+            </div>
+            <h3>高价值场景</h3>
+            <div class="table-wrap"><table><thead><tr><th>场景</th><th>语音示例</th><th>系统重点</th></tr></thead><tbody>
+              <tr><td>人像自然优化</td><td>“皮肤干净一点，但保留毛孔；眼神亮一点。”</td><td>身份保持、纹理保留、局部强度</td></tr>
+              <tr><td>电商商品图</td><td>“背景换成纯白，保留自然阴影，把杯子居中。”</td><td>主体分割、阴影与平台规格</td></tr>
+              <tr><td>旅行照片</td><td>“去掉后面的路人，天空通透，但不要像 HDR。”</td><td>生成式补全、人物锁定、自然度</td></tr>
+              <tr><td>风格统一</td><td>“按上一张的色调处理这 12 张，人物肤色保持一致。”</td><td>参考图、批量一致性、异常复核</td></tr>
+            </tbody></table></div>
+            <div class="quote"><strong>JTBD：</strong>当图片与预期有差距时，我希望直接说出想要的感觉和限制条件，快速得到可信修改，并轻松告诉系统“哪里不对”。</div>
+          </div>
+        </section>
+
+        <section id="experience" data-section>
+          <div class="section-head"><div><div class="section-index">SECTION 03</div><h2 data-editable>体验与语音交互</h2></div><button class="collapse" aria-expanded="true">收起</button></div>
+          <div class="section-body">
+            <p class="lead">主流程采用“听懂、计划、预览、执行、迭代”的五段式闭环。</p>
+            <div class="flow">
+              <div class="step"><div class="n">01</div><b>表达</b><small>按住说话，实时转写并允许直接改字。</small></div>
+              <div class="step"><div class="n">02</div><b>理解</b><small>识别对象、区域、动作、程度与约束。</small></div>
+              <div class="step"><div class="n">03</div><b>计划</b><small>展示动作列表、影响区域与风险提示。</small></div>
+              <div class="step"><div class="n">04</div><b>执行</b><small>生成预览，显示蒙版、进度和前后对比。</small></div>
+              <div class="step"><div class="n">05</div><b>迭代</b><small>继续说“再轻一点”“只改背景”或撤销。</small></div>
+            </div>
+            <h3>核心界面</h3>
+            <div class="table-wrap"><table><thead><tr><th>区域</th><th>用途</th><th>关键控件</th></tr></thead><tbody>
+              <tr><td>中央画布</td><td>观察图片与局部效果</td><td>缩放、平移、前后对比、蒙版叠加</td></tr>
+              <tr><td>语音控制条</td><td>录音与反馈主入口</td><td>按住说话、波形、停止、转写、重说</td></tr>
+              <tr><td>编辑计划卡</td><td>确认系统理解</td><td>动作列表、影响区域、强度、风险提示</td></tr>
+              <tr><td>会话历史</td><td>追溯每次意图与结果</td><td>版本节点、撤销、分支、重做</td></tr>
+              <tr><td>精调面板</td><td>必要时手动收尾</td><td>强度、蒙版修正、常用参数</td></tr>
+            </tbody></table></div>
+            <h3>澄清策略</h3>
+            <ul class="clean">
+              <li>对象不明确时问：“你说的‘它’是人物、天空还是整张图？”</li>
+              <li>审美词范围不确定时给 2-3 个可视化方案，而不是开放式追问。</li>
+              <li>涉及身份、文字或大范围生成时，必须展示计划并确认。</li>
+              <li>能安全推断的直接生成可撤销预览，减少不必要的对话成本。</li>
+            </ul>
+            <h3>示例对话</h3>
+            <div class="callout"><strong>用户：</strong>把后面的路人去掉，天空通透一点，人物别动。<br><strong>系统：</strong>将移除背景中 3 名路人并补全场景；仅增强天空；锁定前景人物。正在生成预览。<br><strong>用户：</strong>右边补得不自然，参考左边的墙面纹理。<br><strong>系统：</strong>已按左侧墙面纹理重新补全，人物与天空保持不变。</div>
+          </div>
+        </section>
+
+        <section id="requirements" data-section>
+          <div class="section-head"><div><div class="section-index">SECTION 04</div><h2 data-editable>MVP 功能需求</h2></div><button class="collapse" aria-expanded="true">收起</button></div>
+          <div class="section-body">
+            <div class="table-wrap"><table><thead><tr><th>模块</th><th>MVP 能力</th><th>验收要点</th></tr></thead><tbody>
+              <tr><td>图片导入</td><td>JPG / PNG / HEIC；单图与最多 20 张轻批量</td><td>始终保留原图；失败有明确原因</td></tr>
+              <tr><td>语音输入</td><td>普通话、中英混说、实时转写、手动纠错</td><td>安静环境指令转写可用率 ≥95%</td></tr>
+              <tr><td>意图理解</td><td>对象、区域、动作、程度、否定与约束</td><td>核心指令集意图识别准确率 ≥90%</td></tr>
+              <tr><td>编辑计划</td><td>结构化动作、影响区域、风险提示</td><td>执行前可修改或删除单项动作</td></tr>
+              <tr><td>基础修图</td><td>曝光、色彩、裁切、去瑕疵、去物体、换背景</td><td>每次处理形成可撤销版本</td></tr>
+              <tr><td>局部控制</td><td>人物、脸部、背景、天空、主体自动分区</td><td>用户可查看并粗调蒙版</td></tr>
+              <tr><td>会话迭代</td><td>连续指代、差异修改、撤销与重做</td><td>至少保留 30 个版本节点</td></tr>
+              <tr><td>导出</td><td>JPG / PNG、尺寸、质量、平台预设</td><td>支持色彩与元数据策略</td></tr>
+            </tbody></table></div>
+            <h3>指令能力分级</h3>
+            <div class="grid">
+              <div class="card"><div class="kicker">L1 · 即时</div><h4>确定性参数</h4><p>亮一点、裁成 1:1、降噪。直接执行并预览。</p></div>
+              <div class="card"><div class="kicker">L2 · 局部</div><h4>语义编辑</h4><p>去掉路人、让天空更蓝。自动分区并展示蒙版。</p></div>
+              <div class="card"><div class="kicker">L3-L4 · 确认</div><h4>审美与重构</h4><p>电影感、换场景、扩图。提供方案，明确生成区域。</p></div>
+            </div>
+            <h3>非功能目标</h3>
+            <div class="metric-grid">
+              <div class="metric"><strong>1.5s</strong><span>语音结束至计划出现</span></div>
+              <div class="metric"><strong>≤5s</strong><span>普通增强预览</span></div>
+              <div class="metric"><strong>≥98%</strong><span>编辑任务成功率</span></div>
+              <div class="metric"><strong>0</strong><span>原图丢失事件</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="architecture" data-section>
+          <div class="section-head"><div><div class="section-index">SECTION 05</div><h2 data-editable>AI 与技术设计</h2></div><button class="collapse" aria-expanded="true">收起</button></div>
+          <div class="section-body">
+            <p class="lead">用编排层解耦语音、意图、视觉理解和图像编辑模型，优先保证可替换性、可观测性和成本控制。</p>
+            <div class="architecture">
+              <div class="layer"><b>客户端</b><span>录音、画布、蒙版、版本历史</span><small>音频 / 操作 → 会话事件</small></div>
+              <div class="layer"><b>会话与编排层</b><span>上下文、权限、任务状态、重试、成本控制</span><small>用户意图 → 可执行任务图</small></div>
+              <div class="layer"><b>语音与语言层</b><span>ASR、语义解析、指代消解、澄清</span><small>音频 → 结构化编辑意图</small></div>
+              <div class="layer"><b>视觉理解层</b><span>主体检测、分割、OCR、人脸 / 天空 / 商品识别</span><small>图片 → 区域、对象与属性</small></div>
+              <div class="layer"><b>图像执行层</b><span>参数调整、传统 CV、生成式填充 / 扩图</span><small>任务图 + 蒙版 → 图像版本</small></div>
+              <div class="layer"><b>资产与审计层</b><span>原图、派生版本、元数据、日志与删除策略</span><small>资产版本与可追溯记录</small></div>
+            </div>
+            <h3>结构化编辑意图</h3>
+            <div class="callout"><strong>示例</strong> target=天空；region=背景上半部；operation=增强通透度；strength=0.35；constraints=不改变人物肤色；risk=L2；confirm=false。</div>
+            <h3>执行策略</h3>
+            <ul class="clean">
+              <li>能用参数调整完成的，不调用生成式模型。</li>
+              <li>局部编辑先分割再执行，保留蒙版供用户查看和修正。</li>
+              <li>互不影响的动作并行，有依赖的按任务图顺序执行。</li>
+              <li>记录模型版本、参数、随机种子和输入摘要，确保可回放。</li>
+              <li>质量门禁检测人脸畸变、文字乱码、主体漂移、边缘融合与伪影。</li>
+            </ul>
+            <h3>建议数据对象</h3>
+            <div class="table-wrap"><table><thead><tr><th>对象</th><th>关键字段</th></tr></thead><tbody>
+              <tr><td>Project</td><td>project_id, owner_id, title, privacy_mode, created_at</td></tr>
+              <tr><td>Asset</td><td>asset_id, source_uri, hash, dimensions, metadata_policy</td></tr>
+              <tr><td>ConversationTurn</td><td>transcript, normalized_intent, confidence, clarification</td></tr>
+              <tr><td>EditPlan</td><td>operations, targets, constraints, risk_level, status</td></tr>
+              <tr><td>EditVersion</td><td>parent_version, result_uri, mask_uri, provenance, quality_score</td></tr>
+            </tbody></table></div>
+          </div>
+        </section>
+
+        <section id="safety" data-section>
+          <div class="section-head"><div><div class="section-index">SECTION 06</div><h2 data-editable>安全、隐私与治理</h2></div><button class="collapse" aria-expanded="true">收起</button></div>
+          <div class="section-body">
+            <div class="grid">
+              <div class="card"><div class="kicker">MICROPHONE</div><h4>明确采集状态</h4><p>麦克风默认关闭，仅在明确录音状态采集，随时停止。</p></div>
+              <div class="card"><div class="kicker">TRAINING</div><h4>默认不训练</h4><p>不使用用户图片与音频训练；改进数据必须单独授权。</p></div>
+              <div class="card"><div class="kicker">DELETE</div><h4>可永久删除</h4><p>原图与版本加密存储，提供项目级一键永久删除。</p></div>
+            </div>
+            <h3>高风险操作与控制</h3>
+            <div class="table-wrap"><table><thead><tr><th>风险</th><th>产品控制</th></tr></thead><tbody>
+              <tr><td>身份或容貌大幅改变</td><td>明确提示、默认低强度、原图对比、身份保持选项</td></tr>
+              <tr><td>伪造证件 / 票据 / 敏感文字</td><td>限制或拒绝编辑，保留审核事件</td></tr>
+              <tr><td>移除水印或版权标记</td><td>默认拒绝并提示版权责任</td></tr>
+              <tr><td>误导性公共事件图片</td><td>内容政策检测、生成标识与导出提示</td></tr>
+              <tr><td>未经同意的私密影像</td><td>举报入口、传播限制与快速删除机制</td></tr>
+            </tbody></table></div>
+            <div class="callout"><strong>治理原则</strong> 所有生成式改动都应可识别、可撤销、可追溯；产品不把“看起来真实”置于用户知情和安全之上。</div>
+          </div>
+        </section>
+
+        <section id="metrics" data-section>
+          <div class="section-head"><div><div class="section-index">SECTION 07</div><h2 data-editable>成功指标与验证实验</h2></div><button class="collapse" aria-expanded="true">收起</button></div>
+          <div class="section-body">
+            <div class="callout"><strong>北极星指标</strong> 每周通过语音完成且被用户接受并导出的有效编辑任务数（Accepted Voice Edit Jobs）。</div>
+            <div class="metric-grid">
+              <div class="metric"><strong>≥45%</strong><span>首次任务激活率</span></div>
+              <div class="metric"><strong>≥75%</strong><span>无需澄清的正确计划</span></div>
+              <div class="metric"><strong>≥60%</strong><span>首个结果接受率</span></div>
+              <div class="metric"><strong>≥30%</strong><span>次周留存</span></div>
+            </div>
+            <h3>首轮验证</h3>
+            <ul class="clean">
+              <li>10-15 名目标用户完成 5 个固定任务，观察计划理解、回退和导出。</li>
+              <li>收集 500 条脱敏真实表达，建立否定、指代、程度和审美词评测集。</li>
+              <li>对比“直接执行”与“先显示计划”，衡量完成时间、纠错次数和信任度。</li>
+              <li>按 L1-L4 分桶验证延迟、质量和推理成本。</li>
+            </ul>
+          </div>
+        </section>
+
+        <section id="roadmap" data-section>
+          <div class="section-head"><div><div class="section-index">SECTION 08</div><h2 data-editable>MVP 路线图</h2></div><button class="collapse" aria-expanded="true">收起</button></div>
+          <div class="section-body">
+            <div class="timeline">
+              <div class="phase"><b>0. 技术验证</b><time>2-3 周</time><span>打通语音 → 意图 → 三类编辑；20 个核心指令可稳定演示。</span></div>
+              <div class="phase"><b>1. 交互原型</b><time>3-4 周</time><span>完成画布、语音条、计划卡与历史版本；任务成功率 ≥80%。</span></div>
+              <div class="phase"><b>2. MVP 开发</b><time>8-10 周</time><span>交付 P0 功能、账户、存储、导出和埋点；严重缺陷清零。</span></div>
+              <div class="phase"><b>3. 封闭 Beta</b><time>4-6 周</time><span>邀请制验证反馈闭环、质量、留存与成本。</span></div>
+              <div class="phase"><b>4. 公测</b><time>6-8 周</time><span>加入付费方案、批量能力与团队空间。</span></div>
+            </div>
+            <h3>最小团队</h3>
+            <div class="table-wrap"><table><thead><tr><th>角色</th><th>建议配置</th><th>核心职责</th></tr></thead><tbody>
+              <tr><td>产品经理</td><td>1</td><td>需求、指标、模型体验、跨团队协调</td></tr>
+              <tr><td>产品设计</td><td>1</td><td>语音状态、画布、计划卡、可用性测试</td></tr>
+              <tr><td>客户端 / 前端</td><td>2</td><td>画布、音频、性能、版本交互</td></tr>
+              <tr><td>后端</td><td>2</td><td>会话编排、任务、资产、权限与计费</td></tr>
+              <tr><td>AI / 图像算法</td><td>2-3</td><td>ASR / LLM、分割、图像编辑与评测</td></tr>
+              <tr><td>QA / 数据运营</td><td>1-2</td><td>评测集、回归、内容安全与 Beta 反馈</td></tr>
+            </tbody></table></div>
+          </div>
+        </section>
+
+        <section id="risks" data-section>
+          <div class="section-head"><div><div class="section-index">SECTION 09</div><h2 data-editable>关键风险与待决策事项</h2></div><button class="collapse" aria-expanded="true">收起</button></div>
+          <div class="section-body">
+            <div class="table-wrap"><table><thead><tr><th>风险</th><th>影响</th><th>缓解方案</th></tr></thead><tbody>
+              <tr><td>审美词主观</td><td>反复修改、信任下降</td><td>风格方案可视化、强度控制、偏好学习</td></tr>
+              <tr><td>生成式编辑慢且贵</td><td>体验与毛利承压</td><td>任务分级、确定性工具优先、低清预览、缓存</td></tr>
+              <tr><td>语音噪声与隐私顾虑</td><td>使用率低</td><td>按住说话、明显状态、文本入口、本地降噪</td></tr>
+              <tr><td>局部蒙版不准</td><td>误改主体或边缘</td><td>专用模型、质量检测、用户画刷修正</td></tr>
+              <tr><td>供应商波动</td><td>质量或合规不可控</td><td>模型网关、评测基准、可替换路由、降级策略</td></tr>
+            </tbody></table></div>
+            <h3>立项前需要确定</h3>
+            <ul class="clean">
+              <li>首发平台：建议桌面原生优先，Web 作为补充。</li>
+              <li>首发垂直场景：建议“人像 + 商品图”双场景验证。</li>
+              <li>商业模式：订阅、点数包、按导出收费，还是 B2B 席位。</li>
+              <li>隐私边界：哪些任务必须本地处理，哪些可上传云端。</li>
+              <li>模型策略：自研核心能力，还是以编排与体验为差异化。</li>
+            </ul>
+            <div class="callout"><strong>建议立项结论</strong> 用 2-3 周完成技术验证并同步制作可点击原型。若 20 个核心语音任务中至少 16 个可稳定得到可接受结果，再进入 MVP 开发。</div>
+          </div>
+        </section>
+
+        <section id="appendix" data-section>
+          <div class="section-head"><div><div class="section-index">APPENDIX</div><h2 data-editable>核心指令与验收清单</h2></div><button class="collapse" aria-expanded="true">收起</button></div>
+          <div class="section-body">
+            <h3>核心语音指令集</h3>
+            <div class="table-wrap"><table><thead><tr><th>类型</th><th>示例</th></tr></thead><tbody>
+              <tr><td>全局调整</td><td>整体亮一点；对比度低一点；白平衡自然；做成暖色但别偏黄。</td></tr>
+              <tr><td>人像</td><td>皮肤干净一点但保留纹理；淡化黑眼圈；眼神亮一点；头发边缘别动。</td></tr>
+              <tr><td>移除与修复</td><td>去掉后面的路人；清理桌面杂物；修复划痕；补全右下角。</td></tr>
+              <tr><td>背景</td><td>背景换成纯白；虚化一点；天空通透；保留自然阴影。</td></tr>
+              <tr><td>连续修改</td><td>再轻一点；只改背景；恢复人物；沿用上一张的色调。</td></tr>
+              <tr><td>导出</td><td>导出小红书竖图；保留透明背景；文件小于 2MB；不要位置元数据。</td></tr>
+            </tbody></table></div>
+            <h3>MVP 验收清单</h3>
+            <ul class="clean">
+              <li>转写文本可编辑，修改后重新解析，不要求重新录音。</li>
+              <li>计划明确显示对象、动作、范围、强度和限制，可删除单项动作。</li>
+              <li>所有编辑不覆盖原图，重新打开项目后历史版本仍可用。</li>
+              <li>生成式区域有可见标识，用户可查看影响范围。</li>
+              <li>取消任务不产生不可见计费或损坏资产。</li>
+              <li>离线或模型故障时提供重试、基础工具或稍后处理。</li>
+              <li>关键埋点不包含原始音频、完整图片或敏感转写。</li>
+            </ul>
+          </div>
+        </section>
+      </div>
+      <footer>声修 VoiceEdit · 产品设计文档 v1.0 · 单文件本地版</footer>
+    </main>
+  </div>
+  <div class="edit-banner">编辑模式已开启：直接修改虚线框文字，完成后点击“下载”保存新版本。</div>
+
+  <script>
+    const $ = (s, p=document) => p.querySelector(s);
+    const $$ = (s, p=document) => [...p.querySelectorAll(s)];
+    const body = document.body;
+    const sidebar = $('#sidebar');
+    const search = $('#searchInput');
+    const sections = $$('[data-section]');
+
+    $('#menuBtn').addEventListener('click', () => sidebar.classList.toggle('open'));
+    $$('#nav a').forEach(a => a.addEventListener('click', () => sidebar.classList.remove('open')));
+
+    $('#themeBtn').addEventListener('click', e => {
+      const dark = document.documentElement.dataset.theme !== 'dark';
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+      e.currentTarget.textContent = dark ? '浅色' : '深色';
+      localStorage.setItem('voiceedit-theme', dark ? 'dark' : 'light');
+    });
+    const savedTheme = localStorage.getItem('voiceedit-theme');
+    if (savedTheme) {
+      document.documentElement.dataset.theme = savedTheme;
+      $('#themeBtn').textContent = savedTheme === 'dark' ? '浅色' : '深色';
+    }
+
+    $('#printBtn').addEventListener('click', () => window.print());
+
+    $('#editBtn').addEventListener('click', e => {
+      const editing = !body.classList.contains('editing');
+      body.classList.toggle('editing', editing);
+      $$('[data-editable], .section-body').forEach(el => el.contentEditable = editing ? 'true' : 'false');
+      e.currentTarget.textContent = editing ? '结束编辑' : '编辑';
+    });
+
+    $('#saveBtn').addEventListener('click', () => {
+      body.classList.remove('editing');
+      $$('[data-editable], .section-body').forEach(el => el.removeAttribute('contenteditable'));
+      $('#editBtn').textContent = '编辑';
+      search.value = '';
+      clearMarks();
+      sections.forEach(s => s.hidden = false);
+      $$('.section-body').forEach(panel => panel.hidden = false);
+      $$('.collapse').forEach(btn => { btn.setAttribute('aria-expanded', 'true'); btn.textContent = '收起'; });
+      const copy = '<!doctype html>\n' + document.documentElement.outerHTML;
+      const blob = new Blob([copy], {type:'text/html;charset=utf-8'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'VoiceEdit_Product_Design_edited.html'; a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    });
+
+    $$('.collapse').forEach(btn => btn.addEventListener('click', () => {
+      const section = btn.closest('section');
+      const panel = $('.section-body', section);
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      panel.hidden = expanded;
+      btn.setAttribute('aria-expanded', String(!expanded));
+      btn.textContent = expanded ? '展开' : '收起';
+    }));
+
+    function clearMarks(root=document) {
+      $$('mark', root).forEach(m => m.replaceWith(document.createTextNode(m.textContent)));
+    }
+    search.addEventListener('input', () => {
+      clearMarks();
+      const q = search.value.trim().toLowerCase();
+      sections.forEach(s => s.hidden = false);
+      if (!q) return;
+      sections.forEach(s => {
+        const matched = s.textContent.toLowerCase().includes(q);
+        s.hidden = !matched;
+        if (matched) {
+          $$('p,td,li,h2,h3,h4', s).forEach(el => {
+            if (el.children.length || !el.textContent.toLowerCase().includes(q)) return;
+            const i = el.textContent.toLowerCase().indexOf(q);
+            const t = el.textContent;
+            el.replaceChildren(document.createTextNode(t.slice(0,i)), Object.assign(document.createElement('mark'),{textContent:t.slice(i,i+q.length)}), document.createTextNode(t.slice(i+q.length)));
+          });
+        }
+      });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.filter(e => e.isIntersecting).sort((a,b) => b.intersectionRatio-a.intersectionRatio).slice(0,1).forEach(e => {
+        $$('#nav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+      });
+    }, {rootMargin:'-20% 0px -65% 0px', threshold:[0,.2,.5]});
+    sections.forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>

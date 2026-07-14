@@ -1,0 +1,9 @@
+.build/
+.swiftpm/
+DerivedData/
+Build/
+*.xcuserstate
+xcuserdata/
+.DS_Store
+*.voiceedit
+*.profraw

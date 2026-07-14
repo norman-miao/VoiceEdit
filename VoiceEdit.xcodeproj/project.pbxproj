@@ -1,0 +1,128 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		000000000000000000002001 /* Models.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000001001 /* Models.swift */; };
+		000000000000000000002002 /* VoiceEditDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000001002 /* VoiceEditDocument.swift */; };
+		000000000000000000002003 /* Services.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000001003 /* Services.swift */; };
+		000000000000000000002101 /* VoiceEditApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000001101 /* VoiceEditApp.swift */; };
+		000000000000000000002102 /* VoiceRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000001102 /* VoiceRecorder.swift */; };
+		000000000000000000002103 /* AppleSpeechTranscriber.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000001103 /* AppleSpeechTranscriber.swift */; };
+		000000000000000000002104 /* WorkspaceView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000001104 /* WorkspaceView.swift */; };
+		000000000000000000002105 /* ProjectSidebarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000001105 /* ProjectSidebarView.swift */; };
+		000000000000000000002106 /* ComparisonCanvasView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000001106 /* ComparisonCanvasView.swift */; };
+		000000000000000000002107 /* EditPlanInspectorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000001107 /* EditPlanInspectorView.swift */; };
+		000000000000000000002108 /* VoiceCommandBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000001108 /* VoiceCommandBar.swift */; };
+		000000000000000000002201 /* VoiceEditCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 000000000000000000001402 /* VoiceEditCore.framework */; };
+		000000000000000000002202 /* Speech.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 000000000000000000001502 /* Speech.framework */; };
+		000000000000000000002203 /* VoiceEditCore.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = 000000000000000000001402 /* VoiceEditCore.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		000000000000000000002301 /* VoiceEditCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000001301 /* VoiceEditCoreTests.swift */; };
+		000000000000000000002302 /* VoiceEditCore.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 000000000000000000001402 /* VoiceEditCore.framework */; };
+		000000000000000000002303 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 000000000000000000001501 /* XCTest.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		000000000000000000005002 /* PBXContainerItemProxy */ = {isa = PBXContainerItemProxy; containerPortal = 000000000000000000000001 /* Project object */; proxyType = 1; remoteGlobalIDString = 000000000000000000004001; remoteInfo = VoiceEditCore; };
+		000000000000000000005004 /* PBXContainerItemProxy */ = {isa = PBXContainerItemProxy; containerPortal = 000000000000000000000001 /* Project object */; proxyType = 1; remoteGlobalIDString = 000000000000000000004001; remoteInfo = VoiceEditCore; };
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		000000000000000000003104 /* Embed Frameworks */ = {isa = PBXCopyFilesBuildPhase; buildActionMask = 2147483647; dstPath = ""; dstSubfolderSpec = 10; files = (000000000000000000002203 /* VoiceEditCore.framework in Embed Frameworks */, ); name = "Embed Frameworks"; runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		000000000000000000001001 /* Models.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
+		000000000000000000001002 /* VoiceEditDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceEditDocument.swift; sourceTree = "<group>"; };
+		000000000000000000001003 /* Services.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Services.swift; sourceTree = "<group>"; };
+		000000000000000000001101 /* VoiceEditApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceEditApp.swift; sourceTree = "<group>"; };
+		000000000000000000001102 /* VoiceRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceRecorder.swift; sourceTree = "<group>"; };
+		000000000000000000001103 /* AppleSpeechTranscriber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSpeechTranscriber.swift; sourceTree = "<group>"; };
+		000000000000000000001104 /* WorkspaceView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkspaceView.swift; sourceTree = "<group>"; };
+		000000000000000000001105 /* ProjectSidebarView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProjectSidebarView.swift; sourceTree = "<group>"; };
+		000000000000000000001106 /* ComparisonCanvasView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ComparisonCanvasView.swift; sourceTree = "<group>"; };
+		000000000000000000001107 /* EditPlanInspectorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditPlanInspectorView.swift; sourceTree = "<group>"; };
+		000000000000000000001108 /* VoiceCommandBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceCommandBar.swift; sourceTree = "<group>"; };
+		000000000000000000001201 /* VoiceEdit-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = "VoiceEdit-Info.plist"; sourceTree = "<group>"; };
+		000000000000000000001202 /* VoiceEdit.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = VoiceEdit.entitlements; sourceTree = "<group>"; };
+		000000000000000000001301 /* VoiceEditCoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceEditCoreTests.swift; sourceTree = "<group>"; };
+		000000000000000000001401 /* VoiceEdit.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = VoiceEdit.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000001402 /* VoiceEditCore.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = VoiceEditCore.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000001403 /* VoiceEditCoreTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = VoiceEditCoreTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000001501 /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = System/Library/Frameworks/XCTest.framework; sourceTree = SDKROOT; };
+		000000000000000000001502 /* Speech.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Speech.framework; path = System/Library/Frameworks/Speech.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		000000000000000000003002 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		000000000000000000003102 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (000000000000000000002202 /* Speech.framework in Frameworks */, 000000000000000000002201 /* VoiceEditCore.framework in Frameworks */, ); runOnlyForDeploymentPostprocessing = 0; };
+		000000000000000000003202 /* Frameworks */ = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (000000000000000000002303 /* XCTest.framework in Frameworks */, 000000000000000000002302 /* VoiceEditCore.framework in Frameworks */, ); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		000000000000000000000002 = {isa = PBXGroup; children = (000000000000000000000004 /* Sources */, 000000000000000000000008 /* Config */, 000000000000000000000009 /* Tests */, 000000000000000000001502 /* Speech.framework */, 000000000000000000001501 /* XCTest.framework */, 000000000000000000000003 /* Products */, ); sourceTree = "<group>"; };
+		000000000000000000000003 /* Products */ = {isa = PBXGroup; children = (000000000000000000001401 /* VoiceEdit.app */, 000000000000000000001402 /* VoiceEditCore.framework */, 000000000000000000001403 /* VoiceEditCoreTests.xctest */, ); name = Products; sourceTree = "<group>"; };
+		000000000000000000000004 /* Sources */ = {isa = PBXGroup; children = (000000000000000000000005 /* VoiceEditCore */, 000000000000000000000006 /* VoiceEditApp */, ); name = Sources; sourceTree = "<group>"; };
+		000000000000000000000005 /* VoiceEditCore */ = {isa = PBXGroup; children = (000000000000000000001001 /* Models.swift */, 000000000000000000001002 /* VoiceEditDocument.swift */, 000000000000000000001003 /* Services.swift */, ); path = Sources/VoiceEditCore; sourceTree = SOURCE_ROOT; };
+		000000000000000000000006 /* VoiceEditApp */ = {isa = PBXGroup; children = (000000000000000000001101 /* VoiceEditApp.swift */, 000000000000000000001102 /* VoiceRecorder.swift */, 000000000000000000001103 /* AppleSpeechTranscriber.swift */, 000000000000000000000007 /* Views */, ); path = Sources/VoiceEditApp; sourceTree = SOURCE_ROOT; };
+		000000000000000000000007 /* Views */ = {isa = PBXGroup; children = (000000000000000000001104 /* WorkspaceView.swift */, 000000000000000000001105 /* ProjectSidebarView.swift */, 000000000000000000001106 /* ComparisonCanvasView.swift */, 000000000000000000001107 /* EditPlanInspectorView.swift */, 000000000000000000001108 /* VoiceCommandBar.swift */, ); path = Views; sourceTree = "<group>"; };
+		000000000000000000000008 /* Config */ = {isa = PBXGroup; children = (000000000000000000001201 /* VoiceEdit-Info.plist */, 000000000000000000001202 /* VoiceEdit.entitlements */, ); path = Config; sourceTree = SOURCE_ROOT; };
+		000000000000000000000009 /* Tests */ = {isa = PBXGroup; children = (00000000000000000000000A /* VoiceEditCoreTests */, ); name = Tests; sourceTree = "<group>"; };
+		00000000000000000000000A /* VoiceEditCoreTests */ = {isa = PBXGroup; children = (000000000000000000001301 /* VoiceEditCoreTests.swift */, ); path = Tests/VoiceEditCoreTests; sourceTree = SOURCE_ROOT; };
+/* End PBXGroup section */
+
+/* Begin PBXHeadersBuildPhase section */
+		000000000000000000003004 /* Headers */ = {isa = PBXHeadersBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXHeadersBuildPhase section */
+
+/* Begin PBXNativeTarget section */
+		000000000000000000004001 /* VoiceEditCore */ = {isa = PBXNativeTarget; buildConfigurationList = 000000000000000000006002 /* Build configuration list for PBXNativeTarget VoiceEditCore */; buildPhases = (000000000000000000003004 /* Headers */, 000000000000000000003001 /* Sources */, 000000000000000000003002 /* Frameworks */, 000000000000000000003003 /* Resources */, ); buildRules = (); dependencies = (); name = VoiceEditCore; productName = VoiceEditCore; productReference = 000000000000000000001402 /* VoiceEditCore.framework */; productType = "com.apple.product-type.framework"; };
+		000000000000000000004002 /* VoiceEdit */ = {isa = PBXNativeTarget; buildConfigurationList = 000000000000000000006003 /* Build configuration list for PBXNativeTarget VoiceEdit */; buildPhases = (000000000000000000003101 /* Sources */, 000000000000000000003102 /* Frameworks */, 000000000000000000003103 /* Resources */, ); buildRules = (); dependencies = (000000000000000000005001 /* PBXTargetDependency */, ); name = VoiceEdit; productName = VoiceEdit; productReference = 000000000000000000001401 /* VoiceEdit.app */; productType = "com.apple.product-type.application"; };
+		000000000000000000004003 /* VoiceEditCoreTests */ = {isa = PBXNativeTarget; buildConfigurationList = 000000000000000000006004 /* Build configuration list for PBXNativeTarget VoiceEditCoreTests */; buildPhases = (000000000000000000003201 /* Sources */, 000000000000000000003202 /* Frameworks */, 000000000000000000003203 /* Resources */, ); buildRules = (); dependencies = (000000000000000000005003 /* PBXTargetDependency */, ); name = VoiceEditCoreTests; productName = VoiceEditCoreTests; productReference = 000000000000000000001403 /* VoiceEditCoreTests.xctest */; productType = "com.apple.product-type.bundle.unit-test"; };
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000000000000000000001 /* Project object */ = {isa = PBXProject; attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 2600; LastUpgradeCheck = 2600; TargetAttributes = {000000000000000000004001 = {CreatedOnToolsVersion = 26.0; }; 000000000000000000004002 = {CreatedOnToolsVersion = 26.0; }; 000000000000000000004003 = {CreatedOnToolsVersion = 26.0; TestTargetID = 000000000000000000004002; }; }; }; buildConfigurationList = 000000000000000000006001 /* Build configuration list for PBXProject VoiceEdit */; compatibilityVersion = "Xcode 14.0"; developmentRegion = "zh-Hans"; hasScannedForEncodings = 0; knownRegions = (en, Base, "zh-Hans", ); mainGroup = 000000000000000000000002; productRefGroup = 000000000000000000000003 /* Products */; projectDirPath = ""; projectRoot = ""; targets = (000000000000000000004002 /* VoiceEdit */, 000000000000000000004001 /* VoiceEditCore */, 000000000000000000004003 /* VoiceEditCoreTests */, ); };
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		000000000000000000003003 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		000000000000000000003103 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+		000000000000000000003203 /* Resources */ = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		000000000000000000003001 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000002001 /* Models.swift in Sources */, 000000000000000000002002 /* VoiceEditDocument.swift in Sources */, 000000000000000000002003 /* Services.swift in Sources */, ); runOnlyForDeploymentPostprocessing = 0; };
+		000000000000000000003101 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000002101 /* VoiceEditApp.swift in Sources */, 000000000000000000002102 /* VoiceRecorder.swift in Sources */, 000000000000000000002103 /* AppleSpeechTranscriber.swift in Sources */, 000000000000000000002104 /* WorkspaceView.swift in Sources */, 000000000000000000002105 /* ProjectSidebarView.swift in Sources */, 000000000000000000002106 /* ComparisonCanvasView.swift in Sources */, 000000000000000000002107 /* EditPlanInspectorView.swift in Sources */, 000000000000000000002108 /* VoiceCommandBar.swift in Sources */, ); runOnlyForDeploymentPostprocessing = 0; };
+		000000000000000000003201 /* Sources */ = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (000000000000000000002301 /* VoiceEditCoreTests.swift in Sources */, ); runOnlyForDeploymentPostprocessing = 0; };
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		000000000000000000005001 /* PBXTargetDependency */ = {isa = PBXTargetDependency; target = 000000000000000000004001 /* VoiceEditCore */; targetProxy = 000000000000000000005002 /* PBXContainerItemProxy */; };
+		000000000000000000005003 /* PBXTargetDependency */ = {isa = PBXTargetDependency; target = 000000000000000000004001 /* VoiceEditCore */; targetProxy = 000000000000000000005004 /* PBXContainerItemProxy */; };
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		000000000000000000006101 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ANALYZER_NONNULL = YES; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; COPY_PHASE_STRIP = NO; DEBUG_INFORMATION_FORMAT = dwarf; ENABLE_TESTABILITY = YES; GCC_C_LANGUAGE_STANDARD = gnu17; GCC_OPTIMIZATION_LEVEL = 0; GCC_PREPROCESSOR_DEFINITIONS = ("DEBUG=1", "$(inherited)", ); MACOSX_DEPLOYMENT_TARGET = 14.0; ONLY_ACTIVE_ARCH = YES; SDKROOT = macosx; SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)"; SWIFT_OPTIMIZATION_LEVEL = "-Onone"; SWIFT_VERSION = 5.0; }; name = Debug; };
+		000000000000000000006102 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; CLANG_ANALYZER_NONNULL = YES; CLANG_ENABLE_MODULES = YES; CLANG_ENABLE_OBJC_ARC = YES; COPY_PHASE_STRIP = NO; DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym"; ENABLE_NS_ASSERTIONS = NO; GCC_C_LANGUAGE_STANDARD = gnu17; MACOSX_DEPLOYMENT_TARGET = 14.0; SDKROOT = macosx; SWIFT_COMPILATION_MODE = wholemodule; SWIFT_OPTIMIZATION_LEVEL = "-O"; SWIFT_VERSION = 5.0; }; name = Release; };
+		000000000000000000006201 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEFINES_MODULE = YES; GENERATE_INFOPLIST_FILE = YES; MACH_O_TYPE = staticlib; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = com.voiceedit.core; PRODUCT_NAME = "$(TARGET_NAME)"; SKIP_INSTALL = YES; SWIFT_EMIT_LOC_STRINGS = YES; }; name = Debug; };
+		000000000000000000006202 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_STYLE = Automatic; CURRENT_PROJECT_VERSION = 1; DEFINES_MODULE = YES; GENERATE_INFOPLIST_FILE = YES; MACH_O_TYPE = staticlib; MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = com.voiceedit.core; PRODUCT_NAME = "$(TARGET_NAME)"; SKIP_INSTALL = YES; SWIFT_EMIT_LOC_STRINGS = YES; }; name = Release; };
+		000000000000000000006301 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_ENTITLEMENTS = Config/VoiceEdit.entitlements; CODE_SIGN_STYLE = Automatic; COMBINE_HIDPI_IMAGES = YES; CURRENT_PROJECT_VERSION = 1; ENABLE_APP_SANDBOX = YES; ENABLE_HARDENED_RUNTIME = YES; INFOPLIST_FILE = "Config/VoiceEdit-Info.plist"; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks", ); MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = com.voiceedit.app; PRODUCT_NAME = "$(TARGET_NAME)"; REGISTER_APP_GROUPS = NO; SWIFT_EMIT_LOC_STRINGS = YES; }; name = Debug; };
+		000000000000000000006302 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {CODE_SIGN_ENTITLEMENTS = Config/VoiceEdit.entitlements; CODE_SIGN_STYLE = Automatic; COMBINE_HIDPI_IMAGES = YES; CURRENT_PROJECT_VERSION = 1; ENABLE_APP_SANDBOX = YES; ENABLE_HARDENED_RUNTIME = YES; INFOPLIST_FILE = "Config/VoiceEdit-Info.plist"; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@executable_path/../Frameworks", ); MARKETING_VERSION = 0.1.0; PRODUCT_BUNDLE_IDENTIFIER = com.voiceedit.app; PRODUCT_NAME = "$(TARGET_NAME)"; REGISTER_APP_GROUPS = NO; SWIFT_EMIT_LOC_STRINGS = YES; }; name = Release; };
+		000000000000000000006401 /* Debug */ = {isa = XCBuildConfiguration; buildSettings = {BUNDLE_LOADER = ""; CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@loader_path/../Frameworks", "@executable_path/../Frameworks", ); PRODUCT_BUNDLE_IDENTIFIER = "com.voiceedit.core-tests"; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = NO; }; name = Debug; };
+		000000000000000000006402 /* Release */ = {isa = XCBuildConfiguration; buildSettings = {BUNDLE_LOADER = ""; CODE_SIGN_STYLE = Automatic; GENERATE_INFOPLIST_FILE = YES; LD_RUNPATH_SEARCH_PATHS = ("$(inherited)", "@loader_path/../Frameworks", "@executable_path/../Frameworks", ); PRODUCT_BUNDLE_IDENTIFIER = "com.voiceedit.core-tests"; PRODUCT_NAME = "$(TARGET_NAME)"; SWIFT_EMIT_LOC_STRINGS = NO; }; name = Release; };
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		000000000000000000006001 /* Build configuration list for PBXProject VoiceEdit */ = {isa = XCConfigurationList; buildConfigurations = (000000000000000000006101 /* Debug */, 000000000000000000006102 /* Release */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		000000000000000000006002 /* Build configuration list for PBXNativeTarget VoiceEditCore */ = {isa = XCConfigurationList; buildConfigurations = (000000000000000000006201 /* Debug */, 000000000000000000006202 /* Release */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		000000000000000000006003 /* Build configuration list for PBXNativeTarget VoiceEdit */ = {isa = XCConfigurationList; buildConfigurations = (000000000000000000006301 /* Debug */, 000000000000000000006302 /* Release */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+		000000000000000000006004 /* Build configuration list for PBXNativeTarget VoiceEditCoreTests */ = {isa = XCConfigurationList; buildConfigurations = (000000000000000000006401 /* Debug */, 000000000000000000006402 /* Release */, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Release; };
+/* End XCConfigurationList section */
+	};
+	rootObject = 000000000000000000000001 /* Project object */;
+}
